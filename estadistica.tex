@@ -195,8 +195,10 @@ Estos son apuntes realizados en la construcción de un curso de estadística que
 \end{itemize}
 
 El curso iba enfocado al desarrollo de formalidad y familiraridad teórico-práctica intuitiva a una audiencia 
-con cierta distancia al medio, así que se omitieron demostraciones y ejercicios de varias secciones. Puede ser que
-ejercicios se añadan a posteriori.\\
+con cierta distancia al medio, así que se omitieron demostraciones y ejercicios de varias secciones, de cualquier forma,
+hay presentes muchos temas y notas que fueron omitidas o modificadas cuando se expusieron para intentar hacer los temas 
+mucho más amenos y familiares. Puede ser que ejercicios se añadan a posteriori, pero no estoy seguro de si ejercicios 
+prácticos o más teóricos.\\
 Otra nota importante es que poner las gráficas e imágenes es cierto trabajo en latex, así que tal vez se vayan
 añadiendo, pero un ejercicio recomendado es el de dibujarlas a mano, buscarlas o generarlas con algún programa
 de python o R.
@@ -696,6 +698,17 @@ análisis de series de tiempo, por mencionar alguno.
   \end{itemize}
 \end{teorema}
 
+\begin{ejemplo}
+  Revisemos cómo se obtiene la media de una distribución exponencial utilizando solo el valor esperado. Para esto,
+  primero tomemos $X$ de distribuido con la fdp $f_X(x)=\frac{1}{\lambda}e^{-\frac{x}{\lambda}} \quad 0\leq x < \infty, \quad \lambda>0$\\
+  $E(X)=\int_{0}^{\infty}\frac{1}{\lambda}e^{-\frac{x}{\lambda}}dx=\int x(\frac{1}{\lambda}e^{-\frac{x}{\lambda}})dx$\\
+  $\quad = -xe^{-\frac{x}{\lambda}}|_0^{\infty}$$+\int_{0}^{\infty}e^{-\frac{x}{\lambda}}dx$\\
+  $-\frac{x}{e^{\frac{x}{\lambda}}}|_0^{\infty}$+$\lambda=\lambda$
+\end{ejemplo}
+
+Una variable aleatoria con distribución Cauchy no tiene media, puede verse intentando replicar lo anterior para 
+$f_X(x)=\frac{1}{\pi}\frac{1}{1+x^2} \quad -\infty < x < \infty$
+
 \section{Estimador}
 Previamente se discutió que el fundamento de la estadística inferencial es la estimación, el buscar describir una población 
 con una muestra. Estas estimaciones pueden ser puntuales como la media aritmética, o pueden ser en intervalos que cuando 
@@ -761,19 +774,83 @@ método de momentos, el cual como se ha repetido durante varios conceptos, es fu
 estadística, más aún, cómo funcionan las ramas adyacentes de esta. De aquí también se pueden intuir propiedades de la varianza
 como que si $X$ es una variable aleatoria con varianza finita, entonces para cualesquiera constantes $a$ y $b$; $Var(aX+b)=a^{2}Var(X)$.\\
 
-Resolver el sistema anterior puede ser demasiado trabajo, y tiene un cierto patrón que se desglozó para desarrollar 
+\begin{observacion}
+  La manera más clara de entender la varianza es a partir del problema de minimización del que se origina. 
+  La idea de la varianza y la media van juntos porque la media es un valor fijo que tiene la menor distancia a cualquier posible valor 
+  de una variable aleatoria $X$, digamos que ese valor es $b$, así que la media sería buscar el valor para $b$ que mínimice 
+  $d(X,b)=(X-b)^2$ tomando la distancia en $\R^{2}$, es decir, $b$ sería el valor expresado y podríamos abordar el problema como:
+  \[ min_b E(X-b)^2=(X-EX)^2\]
+\end{observacion}
+
+Resolver el sistema anterior del método de momentos puede ser demasiado trabajo, y 
+tiene un cierto patrón que se desglozó para desarrollar 
 un concepto muy particular que es la función generatriz de momentos.\\
 
-\begin{definicion}
+\begin{definicion}[\termino{Función Generatriz de Momentos} (fgm)]
   Sea $X$ una variable aleatoria con dpa $F_{X}$. La función genartriz de momentos (fgm) de 
   $X$ o $F_{X}$, denotada por $M_{X}(t)$, es
   \[M_{X}(t)=E(e^{tX})\] 
 \end{definicion}
 
+\begin{teorema}
+  Si $X$ tiene fgm $M_{X}(t)$, entonces \\
+  $E(X^n)=M_{X}^{(n)}(0)$ donde definimos  \\
+  $M_{X}^{(n)}(0)=\frac{d^n}{dt^n}M_{X}(t)$ evalúando $t=0$
+\end{teorema}
+La fgm no necesariamente es única por la constante de integración, a menos de que se tengan condiciones iniciales.
+Su utilidad yace en las comparaciones y transformaciones, está función nos permíte revisar qué tan similares son dos 
+funciones o cómo realizar una aproximación a una cierta fucnión teniendo datos en otra, lo cual puede ser increíblemente 
+útil para trabajar en funciones que es usualmente mucho más práctico. Nuecamente, se está revisando un concepto de fondo 
+dentro de varios métodos. 
+
+\begin{teorema}
+  Sean $F_{X}(x)$ y $F_{Y}(y)$ dos dpa donde sus momentos existen.
+  \begin{enumerate}
+    \item Si $X$ y $Y$ tienen una cota estricta, entonces $F_{X}(u)=F_{Y}(u)$ para toda $u$, si y sólo si $E(X)^r=E(Y)^r$ para todos los entero $r=0,1,2,...$
+    \item Si la fgm existe y $M_{X}(t)=M{Y}(t)$ para toda $t$ en una vecindad de 0, entonces $F_{X}(u)=F_{Y}(u)$ para toda $u$
+        \end{enumerate}
+\end{teorema}
+
+Un resultado derivado es que si las fgm de una sucesión de variables aleatorias
+converge a una fgm para toda vecindad de 0, entonces existe una única dpa cuyos momentos están
+determinados por la convergencia de las fgm. Es decir, la convergencia de fgm implica confergencia de dpa.
+
+\begin{teorema}
+  Para cualesquiera constantes $a$ y $b$, la fgm de $aX+b$ cumpla que
+  \[M_{aX+b}(t)=e^{bt}M_{X}(at)\]
+\end{teorema}
+
+Se pueden cambiar ordenes de integración cuando se trabajan límites finitos y hay que 
+contemplar un poco el producto momentos y los momentos condicionales que es donde tiene origen la covarianza y probabilidad marginal
+con esto a su vez viene un cambio de orden en derivación y el uso más formal del cálculo multivariado y vectorial.
+
 
 \section{Máxima Verosímilitud}
 
+\begin{definicion}[\termino{Método de Máxima Verosímilitud}]
+  Para cada punto muestra $x$, sea $\hat{\theta}(x)$ el valor de un parámetro en el cual
+  $L(\theta|x)$ alcanza su máximo como función de $\theta$, con $x$ fijo.
+  Un estimador de máxima verosimilitud de un parámetro $\theta$ de una muestra $X$
+  es $\hat{\theta}(X)$
+\end{definicion}
 
+Si se toma una muestra iid $X_1,...,X_n$ de una población con una fdp o fmp
+$f(x|\theta_1,...,\theta_k)$, se define la función de verosimilitud como:
+\[ L(\theta |x) = L(\theta_1,...,\theta_k|x_1,...,x_n) = \prod_{i=1}^{n} f(x_i|\theta_1,...,\theta_k)\]
+
+Para cada punto muestra $x$, sea $\hat{\theta}(x)$ el valor de un parámetro en el cual
+$L(\theta|x)$ alcanza su máximo como función de $\theta$, con $x$ fijo.
+Un estimador de máxima verosimilitud de un parámetro $\theta$ de una muestra $X$
+es $\hat{\theta}(X)$\\
+
+Muchas veces también se entiende como que si $x_1, x_2, ..., x_n$ son los valores de una muestra aleatoria de una población con 
+el parámetro $\theta$, la función de verosimilitud de una muestra está dada por $L(\theta)=f(x_1,x_2,...,x_n; \theta)$
+para los valores $\theta$ dentro de un dominio dado. En este caso $f(x_1,x_2,...,x_n;\theta)$ es el valor de la distribución de probabilidad conjunta
+o de probabilidad conjunta o de la densidad de probabilidad conjunta de las variables aleatorias $X_1,X_2,...,X_n$ en $X_1=x_1$,
+$X_2=x_2$, ..., $X_n=x_n$.
+
+El método de máxima verosimilitud consiste en maximizar la función de versomilitud con respecto a $\theta$. 
+El valor que maximiza la función es el estimador.
 
 El rango de MLE es el mismo del parámetro. Pero cabe resoltar que este método posee 3 problemas muy sensibles:
 \begin{itemize}
@@ -922,7 +999,7 @@ y $n_i$ como las observaciones del $i$-ésimo tratamiento.
   'indeticafibilidad'. No sé si sea una traducción válida que exista en el español, pero se refiere a un problema dónde no se pueden 
   identificar, ergo, separar las estimaciones de manera adecuada. 
 
-  \begin{definicion}[Identificable]
+  \begin{definicion}[\termino{Identificable}]
     Un parámetro $\theta$ de $\conj{f(x|\theta): \theta \in \Theta}$ es identificable si distintos valores de $\theta$ corresponder 
     a distintas funciones de densidad de probabilidad o funciones de masa de probabilidad. Es decir, si 
     $\theta \not = \theta '\Rightarrow f(x|\theta)\not = f(x|\theta ')$ para el mismo $x$.
@@ -968,7 +1045,7 @@ aparte de lo que se viene hablando.
     \toprule
     $H_0$ & $H_1$ \\
     \midrule
-   -$\theta_i=0 \quad \forall i$ & $H_1=\exists i \not = j \quad | \theta_i \not = \theta_j$ \\
+   -$\theta_i=0 \quad \forall i$ & $\exists i \not = j \quad | \theta_i \not = \theta_j$ \\
     $\theta_i=\theta_i \quad \forall i$ & \\
     $\theta_1=\theta_2=...=\theta_k$ & \\
     \bottomrule
@@ -983,8 +1060,106 @@ $\sum a_it_i \quad | \quad \sum a_i=0$. Va muy de la mano con el enfoque unión-
 para diseño de hipótesis que tampoco se curbió. Hay un mundo de detalle en este campo pero no fue
 vital, normalmente con entender el concepto de particionar un conjunto basta.\\
 
+\chapter{Recursos Adicionales}
 
+\section{Examen propédeutico}
+\begin{ejercicio}
+  Describe la siguiente expresión algebraica en un lenguaje que te sea cómodo:
+  \[ \sqrt{a+b} \not = \sqrt{a} + \sqrt{b} \] 
+  con $a$ y $b$ dos números cualesquiera tal que $a,b \geq 0$.
+\end{ejercicio}
+Servivría para tener una noción de la capacidad de análisis y entendimiento del estudiante. 
+Si bien no es necesario, para tener una clase de respuesta, en mi lenguaje cómodo probaría la expresión.
+\begin{proof}
+  Sabemos que si $x=y \Rightarrow x^2=y^2\quad \forall x,y \in \R^+$\\
+  Por un lado tenemos que $(\sqrt{a+b})^{2}=a+b$\\
+  Por el otro lado notemos que $(\sqrt{a} + \sqrt{b})^2=a+2\sqrt{ab}+b$\\
+  Pero $a+b=a+2\sqrt{ab}+b \iff 2\sqrt{ab}=0 \iff a \vee b=0$\\
+  $\therefore$ la proposición es verdadera para todo $a,b>0$
+\end{proof}
 
+\begin{ejercicio}
+Si $y=f(x)=(x-1)^2+1$, con $x \in [0,+\infty)$, despeje $x$ de este modo dicha expresión hallada es llamada
+inversa de la función, si se denota ahora dicha función como $y=f^-1(x)$; grafique ambas funciones. 
+\end{ejercicio}
+Sea $y=f(x)=(x-1)^2+1$\\
+$\quad \Rightarrow y-1=(x-1)^2$
+$\sqrt{y-1}=x-1$
+$\sqrt{y-1}+1=x$
+$\therefore f^-1(x)=\sqrt{x-1}+1$
+
+\begin{ejercicio}
+  Se asume que 
+\end{ejercicio}
+Si la explotación es al mismo tiempo que la recuperación entonces
+$N-0.25N+0.20N=(0.95)N\Rightarrow$ 95\% de recurso.
+Si primero es la explotación y luego la recuperación 
+$(N-0.25N)(1.20)=[0.75N](1+0.20)$
+$\quad 0.75N +0.15N=0.9N \Rightarrow$ 90\% de recurso.
+
+\begin{ejercicio}
+  5
+\end{ejercicio}
+\begin{proof}
+  P.D. $\sum Y = \sum_{i=1}^{n}(Y_i-\bar{Y})=0$\\
+  Por propiedades de la suma $\sum_{i=1}^{n}(Y_i-\bar{Y})=\sum_{i=1}^{n}Y_i-\sum_{i=1}^{n}\bar{Y}$\\
+  $\sum_{i=1}^{n}\bar{Y}=n\bar{Y}$\\
+  Como $\bar{Y}=\frac{\sum_{i=1}^{n}Y_i}{n}$ lo podemos sustituir\\
+  $\Rightarrow n \bar{Y}=\frac{n\sum_{i=1}^{n}Y_i}{n}=\sum_{i=1}^{n}Y_i$\\
+  $\Rightarrow Y=\sum_{i=1}^{n}Y_i-\sum_{i=1}^{n}Y_i=0$\\
+  $\therefore \sum Y = 0$
+\end{proof}
+
+\begin{ejercicio}
+  6
+\end{ejercicio}
+\begin{proof}
+  P.D. $\sum (Y-\bar{Y})^2=\sum Y^2-(\frac{(\sum Y)^2}{n})$
+  \[\sum (Y-\bar{Y})^2=\sum (Y^2-2Y\bar{Y}+\bar{Y}^2)\]
+  \[\sum Y ^2 - 2\sum Y \bar{Y} + \sum \bar{Y}^2\]
+  \[\sum Y^2-2\sum Y (\frac{\sum Y}{n})+n(\bar{Y})^2\]
+  \[\sum Y^2-2\frac{(\sum Y)^2}{n}+n(\frac{\sum Y}{n})^2\]
+  \[\sum Y^2-2\frac{(\sum Y)^2}{n}+\frac{(\sum Y)^2}{n}\]
+  \[\sum Y^2-\frac{(\sum Y)^2}{n}\]
+\end{proof}
+
+\begin{ejercicio}
+  7
+\end{ejercicio}
+\[ [ln(\sqrt{x}) -\frac{1}{2}e^{-\frac{1}{2}x^2}]^2\]
+\[ ln(\sqrt{x}) ln(\sqrt{x}) - 2 (\frac{1}{2})e^{-1\frac{1}{2}x^2}ln(\sqrt{x})+\frac{1}{4}e^{-1\frac{1}{2}x^2} \]
+\[ (ln(\sqrt{x}))^2- e^{-1\frac{1}{2}x^2}ln(\sqrt{x})+\frac{1}{4}e^{-1\frac{1}{2}x^2} \]
+\begin{ejercicio}
+  8
+\end{ejercicio}
+Buscamos $T$ donde $F_A=F_B$
+\[ 2T-0.004T^2=T-0.001T^2 \]
+$\quad T-0.03T^2=0$\\
+$\quad T(1-0.03T)=0$\\
+Esto solo se se cumple si $T=0 \vee 1-0.03T=0$\\
+$\quad 1=0.03T$\\
+$T=\frac{1}{0.03}$\\
+$\therefore$ tienen la misma producción $F$ en $0$C y $\frac{1}{0.03}$C
+
+\begin{ejercicio}
+  9
+\end{ejercicio}
+$B$ es un valor de frecuencia. Se miden 12 meses y como $B=\frac{2\pi}{T}$ y $T=12$ $\Rightarrow B=\frac{2\pi}{12}=\frac{\pi}{6}$\\
+El desplazamiento o interescción en el eje de las ordenadas es como "la temperatura base" donde $D$=(valor promedio máx + valor promedio mín)/2,
+lo cual es $\frac{29+23}{2}=26$, es un punto medio o de promedios.\\
+$A$ es la amplitud, qué tanto puede variar. Es un tipo de varianza empírica así que $A=\frac{max-min}{2}=\frac{29-23}{2}$\\
+Como el valor máximo del promedio es 29 en $t=5$, entonces $Sen(x)$ debe ser máximo. Así que $x=\frac{\pi}{2}$ cuando $t=5$,
+$\Rightarrow \frac{\pi}{6}5-C=\frac{\pi}{2}$\\
+$-C=\frac{\pi}{2}-\frac{5\pi}{6}=-\frac{\pi}{3}$\\
+$C=\frac{\pi}{3}$\\
+$\therefore 26+3Sen(\frac{\pi}{6}t-\frac{\pi}{3})$
+
+\begin{ejercicio}
+  10
+\end{ejercicio}
+  si $p(t)=100+20Cos(160\pi t)$. Si $t$ es un minuto $p(1)=100+20Cos(160\pi)$, pero $cos(n\pi)=0 \forall n \in \N$.
+  Así que $p(1)=100$\\
+  $\therefore$ la ec. predice 100 pulsasiones por minuto.
 %% ============================================================
 %%  ÍNDICE ANALÍTICO
 %% ============================================================
