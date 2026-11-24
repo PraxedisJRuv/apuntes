@@ -782,6 +782,17 @@ como que si $X$ es una variable aleatoria con varianza finita, entonces para cua
   \[ min_b E(X-b)^2=(X-EX)^2\]
 \end{observacion}
 
+\begin{proof}
+  \[ min_b E(X-b)^2=(X-EX)^2\]
+  $E(X-b)^2=E(X-EX+EX-b)^2$\\
+  $\quad =E((X-EX)+(EX-b))^2$\\
+  $\quad = E(X-EX)^2 + E(EX-b)^2 + 2E((X-EX)(EX-b))$\\
+  Tenemos que $E((X-EX)(EX-b))=(EX-b)E(X-EX)=0$, ya que $E(EX-b)=EEX-Eb=EX-b$\\
+  Mientras que $E(X-EX)=EX-EEX=EX-EX=0$\\
+  Así que $E(X-b)^2=E(X-EX)^2+(EX-b)^2$, lo cual se cumple $\iff b=EX$\\
+  $\therefore b=EX$
+\end{proof}
+
 Resolver el sistema anterior del método de momentos puede ser demasiado trabajo, y 
 tiene un cierto patrón que se desglozó para desarrollar 
 un concepto muy particular que es la función generatriz de momentos.\\
@@ -802,6 +813,20 @@ Su utilidad yace en las comparaciones y transformaciones, está función nos per
 funciones o cómo realizar una aproximación a una cierta fucnión teniendo datos en otra, lo cual puede ser increíblemente 
 útil para trabajar en funciones que es usualmente mucho más práctico. Nuecamente, se está revisando un concepto de fondo 
 dentro de varios métodos. 
+
+\begin{ejemplo}
+  De las aproximaciones más sencillas es de la Poisson con Binomial.\\
+  Recordemos que $P(X=x)=\frac{e^{-\lambda}\lambda^x}{x!}$ para $x=0,1,2,...$\\
+  Consideremos además $X~Bin(n,p)$ y $Y~Pois(\lambda)$ con $\lambda=np$. Revisemos entonces que 
+  $P(X=x)\approx P(Y=y)$. Esto es porque dados $M_X(t)=[pe^t+(1-p)]^n$ y $M_Y(t)=e^{\lambda(e^t-1)}$ funciones generatrices 
+  de las respectivas distribuciones\\
+  si tomamos $p=\frac{\lambda}{n}\Rightarrow \quad M_X(t)\rightarrow M_Y(t)$. Habiendo llevando análisis es intuitivo de notar pero
+  si no hay que recordar la definición de $e$
+  \[ \lim_{n\rightarrow \infty}(1+\frac{1}{n})^n\]
+  Notemos que $M_X(t)=[pe^t+(1-p)]^n=[1+pe^t-1]^n=[1+\frac{\lambda}{n}(e^t-1)]^n$ donde está posee una expresión perfecta para ser sustituida
+  en la definición de $e$ de forma que 
+  \[ \lim_{n\rightarrow \infty}[1+\frac{\lambda}{n}(e^t-1)]^n=e^{\lambda(e^t-1)}\]
+\end{ejemplo}
 
 \begin{teorema}
   Sean $F_{X}(x)$ y $F_{Y}(y)$ dos dpa donde sus momentos existen.
@@ -899,8 +924,23 @@ Donde la distribución es $\pi(\theta | x)=\frac{f(x|\theta)\pi(\theta)}{m(x)}$\
 Notése que $\pi(\theta|x)$ depende de haber observado la muestra.
 
 \begin{ejemplo}
-  ---FCFM vs FACPYA---
+  ¿Dónde habrá más gente introvertida, en una facultad de matemática o una de comunicación Supongamos en la facultad de 
+  matemática hay un 75\% de introvertidos, mientras que en la comunicación son solo el 15\%. Estas serían las distribuciones a priori, 
+  aquello que asumimos con nuestra experiencia. Después debemos actualizar esa información con la distribución del parámetro que queremos
+  estimar, es decir, cuánta gente hay. Queremos saber cuántos introvertidos hay. Para esto muestreamos y obtenemos de información de las 
+  poblaciones que por cada estudiante de la facultad de matemática hay diez en comunicación. Ahora actualizamos la información propiamente con 
+  el producto de la definición.\\
+  $1:10$\\
+  $75:15$\\
+  $75:150$ sería la proporción de estudiantes de facultad de matemática introvertidos por cada estudiante introvertido de facultad de 
+  comunicación. Podemos simplificarla a $1:2$, lo cuál responde a la pregunta con que hay más introvertidos en la facultad de comunicación.\\
 \end{ejemplo}
+Este ejemplo fue hecho durante una clase y me gustó porque ilustra muy bien el que tener una concepción o información a priori no es suficiente
+para hacer una conclusión y el enfoque bayesiano es práctico cuando se tiene esa información posterior, así como la capacidad de recompilar
+información para una posterior. Cuando se tiene un sistema o infraestructura para poder estar realizando esto, es un enfoque muy práctico e ideal,
+por eso se utiliza mucho en contextos corporativos donde ya se tienen ciertos preceptos y simplemente se va a actualizando la información. Pero 
+cuando el caso a caso importa y no hay un posterior establecido, no tiene ningún propósito y puede ser contraproducente abordar el problema 
+con este enfoque porque de cualquier forma estaría utilizandosé el enfoque frecuentista en todo antes. 
 
 \section{Propiedades de Estimador}
 
@@ -934,7 +974,7 @@ Los CME es de los conceptos más importantes de estadística, ya que a partir de
 utilizados en el análisis de varianza e incluso en regresiones. Conceptos semejantes son análogos en campos adyacentes a la 
 estadística. 
 \begin{observacion}
-  Es importante notar que cualquier función creciente de $|W-\theta|$ es una buena medida del $performance$ de la medició,
+  Es importante notar que cualquier función creciente de $|W-\theta|$ es una buena medida del $performance$ de la medición,
   además\\
   $E_\theta(W-\theta)^{2}=Var_\theta(W)+(E_\theta(W-\theta)^2)^{2}$\\
   $\quad = Var_\theta(W) + (Bias_\theta (W))^{2}$
@@ -1089,7 +1129,9 @@ $\sqrt{y-1}+1=x$
 $\therefore f^-1(x)=\sqrt{x-1}+1$
 
 \begin{ejercicio}
-  Se asume que 
+  Se asume que la abundancia inicial de un recurso en miles de toneladas está representada por N,
+  si en el primer año este recurso es explotado al 25\% y asumiendo que se recupera al 20\% en ese primer año.
+  Exprese la cantidad de recurso restante para el siguiente año.
 \end{ejercicio}
 Si la explotación es al mismo tiempo que la recuperación entonces
 $N-0.25N+0.20N=(0.95)N\Rightarrow$ 95\% de recurso.
@@ -1098,7 +1140,8 @@ $(N-0.25N)(1.20)=[0.75N](1+0.20)$
 $\quad 0.75N +0.15N=0.9N \Rightarrow$ 90\% de recurso.
 
 \begin{ejercicio}
-  5
+  Si se sabe que $\bar{Y}=\sum \frac{Y}{n}$. Demuestre que la suma de las desviaciones estándar es igual a cero,
+  es decir, $\sum y = 0$, dado que $\sum y = \sum(Y-\bar{Y})$
 \end{ejercicio}
 \begin{proof}
   P.D. $\sum Y = \sum_{i=1}^{n}(Y_i-\bar{Y})=0$\\
@@ -1111,7 +1154,7 @@ $\quad 0.75N +0.15N=0.9N \Rightarrow$ 90\% de recurso.
 \end{proof}
 
 \begin{ejercicio}
-  6
+  Si se sabe que $\bar{Y}=\sum \frac{Y}{n}$. Pruebe que $\sum (Y-\bar{Y})^2=\sum Y^2-(\frac{(\sum Y)^2}{n})$.
 \end{ejercicio}
 \begin{proof}
   P.D. $\sum (Y-\bar{Y})^2=\sum Y^2-(\frac{(\sum Y)^2}{n})$
@@ -1124,13 +1167,21 @@ $\quad 0.75N +0.15N=0.9N \Rightarrow$ 90\% de recurso.
 \end{proof}
 
 \begin{ejercicio}
-  7
+  Desarrolle el siguiente binomio al cuadrado y simplifique, de ser posible usando propiedades de logaritmos y de $e$.
+  \[ [ln(\sqrt{x}) -\frac{1}{2}e^{-\frac{1}{2}x^2}]^2\]
 \end{ejercicio}
 \[ [ln(\sqrt{x}) -\frac{1}{2}e^{-\frac{1}{2}x^2}]^2\]
-\[ ln(\sqrt{x}) ln(\sqrt{x}) - 2 (\frac{1}{2})e^{-1\frac{1}{2}x^2}ln(\sqrt{x})+\frac{1}{4}e^{-1\frac{1}{2}x^2} \]
-\[ (ln(\sqrt{x}))^2- e^{-1\frac{1}{2}x^2}ln(\sqrt{x})+\frac{1}{4}e^{-1\frac{1}{2}x^2} \]
+\[ ln(\sqrt{x}) ln(\sqrt{x}) - 2 (\frac{1}{2})e^{-\frac{1}{2}x^2}ln(\sqrt{x})+\frac{1}{4}e^{-1\frac{1}{2}x^2} \]
+\[ (ln(\sqrt{x}))^2- e^{-\frac{1}{2}x^2}ln(\sqrt{x})+\frac{1}{4}e^{-1\frac{1}{2}x^2} \]
 \begin{ejercicio}
-  8
+  La producción fotosintética (mg C/día) de 2 especies vegetales A y B en relación con la temperatura (C), se describe 
+  por las siguientes ecuaciones:\\
+  \begin{itemize}
+    \item A: $F=2T-0.04T^2$
+    \item B: $F=T-0.01T^2$
+  \end{itemize}
+  Donde $F$ representa la fotosíntesis; $T$, representa la temperatura ¿A qué temperatura exhiben las 2 especies la misma 
+  producción fotosintética?
 \end{ejercicio}
 Buscamos $T$ donde $F_A=F_B$
 \[ 2T-0.004T^2=T-0.001T^2 \]
@@ -1139,10 +1190,24 @@ $\quad T(1-0.03T)=0$\\
 Esto solo se se cumple si $T=0 \vee 1-0.03T=0$\\
 $\quad 1=0.03T$\\
 $T=\frac{1}{0.03}$\\
-$\therefore$ tienen la misma producción $F$ en $0$C y $\frac{1}{0.03}$C
+$\therefore$ tienen la misma producción $F$ en $0$°C y $\frac{1}{0.03}$°C
 
 \begin{ejercicio}
-  9
+  El promedio de la temperatura mensual de una ciudad en 2022 se da en la siguiente tabla. En base a la temperatura promedio, halle la 
+  función sinusoidal de la forma $y=D+A*sen(B*t-C)$ que se ajuste a los datos (redondee a enteros).
+  \begin{table}[H]
+  \centering
+  \label{tab:horizontal}
+  \begin{tabular}{@{}lcccccccccccc@{}}
+    \toprule
+        & ene & feb & mar & abr & may & jun & jul & ago & sep & oct & nov & dec \\
+    \midrule
+    Máxima & 29  & 31 & 33 & 35 & 36 & 35 & 34 & 34 & 33 & 32 & 30 & 29 \\
+    Promedio & 23 & 24 & 26 & 28 & 29 & 28 & 28 & 28 & 27 & 26 & 25 & 24\\
+    Mínima & 18 & 19 & 20 & 22 & 24 & 24 & 24 & 24 & 23 & 22 & 20 & 19\\
+    \bottomrule
+  \end{tabular}
+\end{table}
 \end{ejercicio}
 $B$ es un valor de frecuencia. Se miden 12 meses y como $B=\frac{2\pi}{T}$ y $T=12$ $\Rightarrow B=\frac{2\pi}{12}=\frac{\pi}{6}$\\
 El desplazamiento o interescción en el eje de las ordenadas es como "la temperatura base" donde $D$=(valor promedio máx + valor promedio mín)/2,
@@ -1155,9 +1220,10 @@ $C=\frac{\pi}{3}$\\
 $\therefore 26+3Sen(\frac{\pi}{6}t-\frac{\pi}{3})$
 
 \begin{ejercicio}
-  10
+  Suponga que la presión sanguínea de una persona al tiempo $t$, está dada por $P(t)=100+20cos(160\pi t)$. Si el tiempo se mide en minutos, 
+  aproximadamente ¿Cuántos latidos del corazón predice la ecuación?
 \end{ejercicio}
-  si $p(t)=100+20Cos(160\pi t)$. Si $t$ es un minuto $p(1)=100+20Cos(160\pi)$, pero $cos(n\pi)=0 \forall n \in \N$.
+  si $p(t)=100+20Cos(160\pi t)$. Si $t$ es un minuto $p(1)=100+20C-\cos(160\pi)$, pero $cos(n\pi)=0 \forall n \in \N$.
   Así que $p(1)=100$\\
   $\therefore$ la ec. predice 100 pulsasiones por minuto.
 %% ============================================================
