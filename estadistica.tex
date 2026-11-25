@@ -988,15 +988,69 @@ media estimada.\\
 $E(\bar{X}-\sigma^{2})^{2}=Var(S^2)=\frac{2\sigma^{4}}{n-1}$ el cual tiene una intepretación muy similar al anterior, solo que el error
 crece bastante más por unidad de varianza, así que se requiere muchísima más muestra. De aquí sale la popular expresión de 
 $\frac{n-1}{n} S^{2}$.\\
+
+\begin{definicion}
+  El sesgo de un estimador puntual $W$ de un parámetro $\theta$ es la diferencia del valor esperado de $W$ y $\theta$, es decir,
+  $Bias_\theta W=E_\theta W-\theta$.
+\end{definicion}
+Es insesgado si $E_\theta W=\theta \quad \forall \theta $\\
 Es importante notar que los estimadores no se 'controlan' bajando el sesgo. Si el sesgo bajo, la varianza va a aumentar, lo que 
 aumenta los CME. Esto sirve para ilustrar que las maneras de evaluar un estimador abren el paronoma a un problema vasto como seleccionar
 un estimador, para los cuales se construyen soluciones adecuadas. En el caso concreto de este ejemplo se creo el \textit{Coeficiente de Información}
 como una cota para la mínima varianza del mejor estimador insesgado. Entre mayor sea el número de datos, más 'información' del parámetro 
 tenemos y consecuentemente, una cota mucho más estrecha.\\
+Un caso que merece revisarse es el de $\hat{\sigma^2}$ que es medio intuitivo de generar y el que dicta la intuición, que sería 
+$\hat{\sigma^2}=\frac{1}{n}\sum_{i=1}^{n}(X_i-\bar{X})^2=\frac{n-1}{n}S^2$, la cual sobrestima $\sigma^2$ a pesar de tener menor CME,
+así que es importante saber cuando construir un estimador o en cualquier caso, saber cuál elegir. \\
+Una nota teórica sobre la construcción de estimadores, lo que se hace a nivel formal es construir la clase
+de todos los estimadores que valen lo mismo y elegir el de mínima varianza, al valer todos lo mismo, la diferencia es precisamente en la 
+varianza, es el sesgo es el mismo en todos. Aunque ese estimador óptimo no necesariamente existe. 
+$\phi_\tau=\conj{w:E_\theta w = \tau(\theta) \quad | \tau(\theta)\not = 0}$ Es la clase que es precisa construir al querer 
+determinar el mejor estimador. Este tema es notablmente más profundo pero por el nivel de rigor se omitió, junto con propiedades
+de los CME.
 Esta sección generalmente continúa con un análisis detallado de la desigualdad Cramér-Râo, pero es un tema que se deja en reserva para 
 un curso de estadística más formal. Solo es importante notar que es algo de importancia fundamental en la selección y construcción de
 estimadores, que posee generalizaciones para funcionar sin importar de si se trata de un caso discreto o continuo. Además de que es una 
-desigualdad que no necesariamente se satisface.
+desigualdad que no necesariamente se satisface.\\
+De cualquier manera sí vale la pena hacer un par de notas puntuales empezando porque la desigualdad Cramér-Râo se calcula a través del 
+ya mencionado coeficiente información de Fisher. Un estimador $\hat{\theta_1}$ es relativamente más eficiente que $\hat{\theta_2}$ 
+si $Var(\hat{\theta_1})<Var(\hat{\theta_2})$. Se obtiene el cociente para determinar la medida de eficiencia de los estimadores.\\
+La desigualdad Cramér-Râo es una aplicación de la desigualdad Cauchy-Schwarz 
+\[ [Cov(X,Y)]^2\leq (VarX)(VarY) \]
+$E_\theta((\frac{\delta}{\delta \theta}logf(x|\theta))^2)$ es el suso dicho coeficiente de infromación 
+de Fisher, obtiene su nombre por ser un cota de la varianza del mejor estimador insesgado. Cuando este coeficiente 
+incrementa y "tenemos más información de $\theta$" tenemos una menor cota para la varianza del mejor estimador insesgado. Recordemos
+dicho estimador no necesariamente existe y la desigualdad y esto puede generalizarse para distribuciones discretas. El teorema concreto 
+de la desigualdad es
+
+\begin{teorema}[Desigualdad Cramér-Râo]
+  Sea $X_1,...,X_n$ una muestra con fdp $f(x|\theta)$ y $W(X_1,...,X_n)$ cualquier 
+  estimador que cumpla\\
+  $\frac{\delta}{\delta \theta}E_\theta W(X)=\int_{X}\frac{\delta}{\delta \theta}[W(x)f(x|\theta)]dx$\\
+  $Var_\theta W(x)< \infty$
+  \[Var_\theta w(x)\geq \frac{\frac{\delta}{\delta \theta}(E_\theta W(X))^2}{E_\theta((\frac{\delta}{\delta \theta}logf(x|\theta))^2)}\]
+\end{teorema}
+Aparte hay una serie de teoremas o resultados que se revisan posteriormente que fueron también omitidos pero vale la pena resaltar 
+\begin{itemize}
+  \item Râo-Blackwell: Una manera de obtener el uniformemente un mejor estimador insesgado de una clase de estimadores
+  \item Unicidad del mejor estimador insesgado 
+  \item Criterio de correlación con respecto a cero para determinar mejor estimador 
+  \item Otro criterio que también garantiza propiedades del valor esperado 
+  \item Optimalidad en base a funciones de pérdida que es escencial para temas de ML
+\end{itemize}
+
+\section{Estimación Intervalos}
+
+La construcción de la prueba para estimar una media de manera paramétrica es muy intuitiva una vez teniendo claro el TLC
+y las estimaciones puntuales. Claro, además de todo el contenido que se ha visto antes de este punto. Pero todo parte
+de la idea de querer revisar la probabilidad de que la magnitud variable de nuestra muestrea aleatoria normalizada sea menor que un valor $a$,
+que podamos intuir entre qué valores están nuestros datoses decir, $P(|z|\leq a)$\\
+\[P(-a \leq z \leq a) \]
+$-a\leq \frac{\bar{X}-\mu}{\sigma/\sqrt{n}} \leq a$ por TLC y recordando queremos ver dónde está la media\\ 
+$-a\frac{\sigma}{\sqrt{n}}\leq \bar{X}-\mu \leq a\frac{\sigma}{\sqrt{n}} $
+$-a\frac{\sigma}{\sqrt{n}}-\bar{X} \leq \mu \leq \bar{X} + a\frac{\sigma}{\sqrt{n}}$\\
+Lo cual termina determinando que el intervalo de confianza para $\mu$ es
+\[ \conj{\bar{X}-a\frac{\sigma}{\sqrt{n}}\leq \mu \leq \bar{X}+a\frac{\sigma}{\sqrt{n}}} \]
 
 \chapter{ANOVA}
 
