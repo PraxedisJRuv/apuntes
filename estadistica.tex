@@ -192,6 +192,7 @@ Estos son apuntes realizados en la construcción de un curso de estadística que
   \item Casella, Berger; Statistical Inference
   \item Wackerly, Mendenhall, Schaffer; Estadística Matemática con Aplicaciones
   \item Freund, Miller; Mathematical Statistics with Applications
+  \item Sokal, Rohlf; Biometry
 \end{itemize}
 
 El curso iba enfocado al desarrollo de formalidad y familiraridad teórico-práctica intuitiva a una audiencia 
@@ -658,6 +659,154 @@ que ya se había mencionado que funciona como una distribución de 'transición'
   $P(Y\leq y)=y$ para $0<y<1$.
 \end{teorema}
 
+\chapter{Tópicos Añadidos}
+Estos son temas que se asumió los estudiantes tenían conocimientos claros de estos conceptos. Así que el curso fue 
+diseñado sin tener estos temas en cuenta, pero al notar las deficiencias, se hicieron estos breves apuntes de los temas
+para compensar o intentar asegurar lo mínimo de los temas.
+
+\section{Teorema del Límite Central}
+
+\begin{teorema}[Teorema del Límite Central]{\label{teo:TLC}}
+  Sean $X_1,X_2,...$ una sucesión de variables aleatorias independientes idénticamente distribuidas (iid) cuyas 
+  funciones generatrices de momentos existen en una vecindad de 0 ($M_{X_i}(t)$ existe para $|t|<h$, para algún $h$ positivo).
+  Sean $EX_i=\mu$ y $VarX_i=\sigma^2>0$. ($\mu$ y $\sigma$ existen por que $\exists$ fgm). Defina 
+  \[\hat{X_n}=(\frac{1}{n})\sum_{i=1}^{n}X_i \]
+  Sea $G_n(x)$ la función de probabilidad acumulada de $\frac{\sqrt{n}(\bar{X_n}-\mu)}{\sigma}$, $\Rightarrow \forall x \in (-\infty,\infty)$.
+  \[G_n(x)= \int_{-\infty}^{x} \frac{1}{\sqrt{2\pi}}e^{-\frac{y^2}{2}}dy\]
+  lo cuál significa que $\frac{\sqrt{n}(\bar{X_n}-\mu)}{\sigma}$ tiene una distribución normal estándar.
+\end{teorema}
+
+\begin{observacion}
+  Existe una versión 'más fuerte' del teorema, la cual no requiere de la hipótesis de la generatriz de momentos, solo 
+  que tengan primer momento y segundo momento acotado. Es decir varianza no indeterminada y mayor a cero. Así que lo único que 
+  realmente requiere el teorema para funcionar es variables iid.\\
+  Notése que no es que las observaciones a partir de una cantidad de observaciones son normales, estás ya perteenecen a una distribución,
+  ya tienen una forma concreta. Lo que se ajusta a una distribución normal a partir de una cierta cantidad de observaciones es la variable 
+  $\frac{\sqrt{n}(\bar{X_n}-\mu)}{\sigma}$.
+\end{observacion}
+
+Lo que describe el teorema y para lo que es más útil es que las varianzas 'combinadas' tienen una distribución normal. Las varianzas 
+pequeñas, por eso se exige mucha muestra para aplicarlo que a través de métodos númericos se ha visto que usualmente es para $n\geq 30$.
+Está idea de que la varianza conjunta o acumulada tiene distribución de normal estándar es el pilar fundamental del ANOVA y regresiones 
+lineales. En general, es fundamental para muchas pruebas ya que el teorema denota cómo contruir una variable que toma forma de normal-estándar
+y hay casos particulares que encajan con está construcción. Un ejemplo es la t-student, que justo por eso en las pruebas de diferencia de medias 
+se menciona que a partir de ciertos tamaños de muestra, considerar ciertos valores como si fuera una normal y no una t. Otro ejemplo es el de
+la distribución binomial, la cuál también termina convergiendo a una normal bajo ciertos criterios que deben cumplir la cantidad de observaciones 
+junto con la proporción.\\
+Muchas veces se habla de que las medias de los parámetros se distribuyen de manera normal y eso tiene que ver con $\frac{\sqrt{n}(\bar{X_n}-\mu)}{\sigma}$,
+pues $\frac{\sqrt{n}(\bar{X_n}-\mu)}{\sigma}=\frac{1}{n}\sum_{i=1}^{n}Y_i$, de ahí viene el comentario. Muchas más notas que es posible uno 
+haya escuchado en un determinado momento se pueden hallar en la demostración de cualquiera de las dos formas del \cref{teo:TLC}.
+
+\section{Distribuciones Especiales}
+Usualmente es el tema que se revisa inmediatamente después son las familias de distribución especiales. En su momento fue un tema 
+que se omitió porque los estudiantes afirmaron que conocían del tema. Se notó una cariencia de conocimientos en estos apartados
+después de haberlo diseñado, así que solo se explicaron algunas generalidades.\\
+La diferencia entre continuidad y discretez está dada por a qué conjunto se 'parecen' los valores. Si se parecen a $\N$ o $\Z$, 
+son números que podemos contar, piense en cómo los 'cuenta', si se puede hacer entonces son discretos. Los continuos es porque 
+se parecen a $\R$, ¿podría enumerar todos los números que existen entre 0 y 1? Si no es que se parece a $\R$ y es una variable continua.
+
+\subsection{Familias Continuas}
+
+\textbf{Normal} $N(\mu, \sigma^2)$:\\
+La distribución más importante, obtenida a través del límite central y base de toda prueba paramétrica. A partir de está se construyen 
+otras distribuciones especiales como la $\chi^2$, $t$-student, $F$-Fisher.
+\begin{itemize}
+  \item Usada en todas las pruebas paramétricas
+  \item Base del análisis de varianza tipo ANOVA
+  \item Supuesto de distribución de errores en regresiones (también es análisis de varianza)
+\end{itemize}
+
+\textbf{LogNormal} $LogN(\mu, \sigma^2)$:\\ 
+Cuando una variable aleatoria cuyo logaritmo natural sigue una distribución normal. Tiende a construirse cuando 
+una distribución positiva posee cierta asimetría y efectos multiplicativos. Por ello en realidad es usada en muchas 
+pruebas análogamente a la normal:
+\begin{itemize}
+  \item Pruebas $t$
+  \item ANOVA
+  \item regresión lineal
+\end{itemize}
+
+\textbf{Uniforme}:\\
+Cuando todos los posibles valores de la variable aleatoria tienen la misma probabilidad de ocurrir. Ya se 
+habló de esta y de como su importancia es teórica y en:
+\begin{itemize}
+  \item Varias de las pruebas que impliquen transformaciones o relaciones entre distribuciones, su uso es mayormente implícito
+\end{itemize}
+
+\textbf{Exponencial} $exp(\lambda)$:\\
+Modela tiempo concurrido entre eventos consecutivos en procesos de tipo Poisson. Estos procesos son aquellos 'sin memoria', es decir,
+donde un estado pasado no afecta al posterior, lo que ocurre en cada momento es independiente del pasado y el momento. En área médica 
+su uso es en:
+\begin{itemize}
+  \item Modelos de supervivencia
+  \item Modelos de tiempo 
+\end{itemize}
+
+\textbf{Gamma} $\Gamma(\alpha, \beta)$:\\
+Tiene en términos generales las mismas propiedades de la exponencial, excepto que es mucho más robusta frente a 
+casos de sobredispersión en los datos. También hay una manera de modificarla a una distribución con memoria, pero 
+ese es un teorema que no se contempló revisar. Alguno de los usos de la gamma a aparte de ser un sustituto de la exponencial son:
+\begin{itemize}
+  \item En GLM de procesos de tiempo o con reisduos y varianzas del tipo
+  \item Cociente de Verosímilitud
+  \item Análisis de Fiabilidad
+\end{itemize}
+
+\textbf{Beta} $Beta(\alpha,\beta)$:\\
+Son casos particulares de la distribución gamma, pero no tienen un enfoque formal en procesos de tiempo, 
+son de un espectro más variado y utilizadas mayormente en casos de trabajar con proporciones, especificamente:
+\begin{itemize}
+  \item Inferencia Bayesiana
+  \item Modelado proporciones
+  \item Porcentajes
+\end{itemize}
+
+
+\section{Familias Discretas}
+
+\textbf{Binomial} $B(n, \theta)$:\\
+Probablemente la distribución más importante, al menos a nivel histórico, al ser la madre del resto o parte responsable 
+del inicio de la teoría de proabilidad. Parte de la idea clásica del 'volado', los valores que se obtendrían al tirar una moneda
+$n$ veces si la moneda tiene una probabilidad de $\theta$ de que salga lo que queremos. Parte de lo que la vuelve muy útil es 
+que se aproxima a una normal por \cref{teo:TLC}. Fundamento en:
+\begin{itemize}
+  \item Pruebas de Proporciones
+  \item Prueba de Fisher
+  \item Prueba $\chi^2$ de independencia
+  \item Regresión Logística
+\end{itemize}
+
+\textbf{Poisson} $Pois(\lambda)$:\\
+Modela proceso de tiempo, la exponencial devuelve un tiempo en base a una cantidad, Poisson devuelve una cantidad en base al tiempo.
+El modelo más típico de un proceso Poisson es el de una cola de espera, saber cuánta gente habrá en un cierto momento. Donde el parámetro 
+que determina la distribución es la tasa del evento que modela, en el caso de cola de espera, cuánta gente llega por hora. 
+\begin{itemize}
+  \item Comparación de tasas de eventos entre muestras independientes
+  \item GLM procesos de tiempo
+\end{itemize}
+
+\textbf{Binomial Negativa} $Bn(n,\theta)$:\\
+Es una alternativa a la Poisson cuando los datos tienen sobredispersión. Es un poco como la Gamma a una exponencial, una 
+generalización que abarca mucho más que procesos de tiempo y generaliza lo que la Poisson puede modelar. Se puede entender
+en términos generales como que retorno los fracasos necesarios antes de $n$ éxitos.
+\begin{itemize}
+  \item Inversa de Binomial
+  \item GLMs de procesos de tiempo con sobredispersión
+\end{itemize}
+
+\textbf{Hipergeométrica} $H(K,N,n)$: \\
+Es una binomial pero en una población finita $N$. El ejemplo clásico es en juegos de cartas, pensemos en la probabilidad de obtener 
+$k$ aces en una partida de pesca, nuestra probabilidad dependerá de cuántas cartas comamos pero también de cuántas cartas hay disponibles
+y como en una partida de pesca las cartas no vuelven a la pila hasta que concluya, es un ejemplo claro de pesca. Tal vez solitario 
+fuese más apropiado. 
+\begin{itemize}
+  \item Prueba Exacta de Fisher
+\end{itemize}
+
+\section{ji-cuadrada}
+En 1838 se 'descubrió' la distribución multinomial, que es un caso particular de la $\chi^2$. La importancia de la distribución particular 
+ji-cuadrada yace en su rol en los test de hipótesis con frecuencias y conteos en tablas de contingenencia. En particular se utiliza en 
+pruebas de independencia, bondad de ajusta, intervalos de confianza para confianza muestral. 
 \chapter{Estimación}
 
 \section{Valor Esperado}
@@ -752,7 +901,7 @@ de $(\theta_1,..,\theta_k)$ se obtiene resolviendo para $(\theta_1,...,\theta_k)
 \[...\] 
 \[ m_k=\mu_k'(\theta_1,...,\theta_k) \]
 
-La media es el primer momento de centralidad, entendido también como el centro de masa de la distribcuión de probabilidad.
+La media es el primer momento de centralidad, entendido también como el centro de masa de la distribución de probabilidad.
 La varianza de una variable aleatoria X es el segundo momento central, $VarX=E(X-EX)^2$. 
 La raíz cuadrada positiva de $VarX$ es la desviacion estándar de $X$ cuando hablamos de una dsitrubción normal.
 Cuando la media tiende a valores grandes, $X$ es más variable, pero sí $VarX=E(X-EX)^2=0$,
@@ -916,7 +1065,7 @@ El ejemplo más clásico
 \section{Bayesiano}
 En nuestra estadística normalmente el parámetro $\theta$, es desconocido, pero es un valor fijo, es cantidad. Observamos variables aleatorias
 y obtenemos información del parámetro $\theta$. El enfoque Bayesiano varía $\theta$ según su distribución (priori) la cuál es subjetiva.
-Se toma un a muestra y actualizamos la distribcuión a posteriori. \\
+Se toma un a muestra y actualizamos la distribución a posteriori. \\
 Usalmente se denota la priori como $\pi(\theta)$, mientras que muestro es 
 $f(x|\theta)$. Donde se denota $m(x)$ como la probabilidad marginal\\
 $m(x)=\int f(x|\theta)\pi(\theta)d\theta$\\
