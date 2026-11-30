@@ -659,6 +659,61 @@ que ya se había mencionado que funciona como una distribución de 'transición'
   $P(Y\leq y)=y$ para $0<y<1$.
 \end{teorema}
 
+\section{Distribcuiones Especiales}
+La importancia de estudiar teoría de la probabilidad previo a estadística inferencial, además de ser la base y fundamento teórico 
+con el cual entender todo y tener las herramientas con las cuales contruir todo el marco de conocimiento para esto, uno de los resultados 
+más importantes qué debe revisarse es la construcción de ciertas distribuciones especiales que sirven como base de las pruebas estadísticas 
+más comúnes. La columna vertebral de las pruebas paramétricas.
+
+\begin{teorema}[Distribución ji-cuadrada]\label{teo:jisq}
+  Si $X_{1}, X_{2}, ..., X_{n}$ son variables aleatorias independientes con distribución normal estándar, entonces
+  \[ Y=\sum_{i=1}^{n}X_{i}^{2} \]
+  tiene la distribución ji-cuadrada con $v=n$ grados de libertad.
+\end{teorema}
+
+\begin{teorema}[Suma ji-cuadrada]
+  Si $X_{1}, X_{2}, ..., X_{n}$ son variables aleatorias independientes con distribución
+  ji-cuadrada con $v_1, v_2, ..., v_n$ grados de libertad, entonces
+  \[ Y=\sum_{i=1}^{n}X_{i} \]
+  tiene la distribución ji-cuadrada con $v_1 + v_2 + ... + v_n$ grados de libertad.
+\end{teorema}
+
+\begin{teorema}[Variables ji-cuadrada]
+  Si $\bar{X}$ y $S^2$ son la media y la varianza de una muestra aleatoria de 
+  tamaño $n$ de una población normal con la media $\mu$ y la desviación estándar $\sigma$, entonces 
+  \begin{enumerate}
+    \item $\bar{X}$ y $S^2$ son independientes
+    \item La variable aleatoria $\frac{(n-1)S^2}{\sigma ^2}$ tiene distribución ji-cuadrada con $n-1$ grados de libertad
+  \end{enumerate}
+\end{teorema}
+
+\begin{teorema}[Distribución t-student]\label{teo:tstd}
+  Si $Y$ y $Z$ son variables aleatorias independientes, $Y$ tiene la distribución
+  ji cuadarada con $v$ grados de libertad, y $Z$ tiene la distribución normal estándar, entonces la distribución de 
+  \[T=\frac{Z}{\sqrt{\frac{Y}{v}}}\]
+  Es la distribución \textit{t} con $v$ grados de libertad.
+\end{teorema}
+
+\begin{teorema}[Variables t-student]
+  Si $\bar{X}$ y $S^2$ son la media y la varianza de una muestra aleatoria de tamaño $n$
+  de una población normal con media $\mu$ y varianza $\sigma^2$, entonces
+  \[T=\frac{\bar{X}-\mu}{\sqrt{\frac{S^2}{n}}}\]
+  tiene la distribución $t$ con $n-1$ grados de libertad
+\end{teorema}
+
+\begin{teorema}[Distribución F-Fisher]\label{teo:ffish}
+  Si $U$ y $V$ son variables aleatorias independientes que tienen distribuciones ji-cuadrada con $v_1$ y $v_2$ grados de libertad, entonces
+  \[F=\frac{\frac{U}{v_1}}{\frac{V}{v_2}}\]
+  es una variable aleatoria que tiene la distribución F.
+\end{teorema}
+
+\begin{teorema}[Variables F-Fisher]
+  Si $S_{1}^{2}$ y $S_{2}^{2}$ son las varianzas de las muestras aleatorias independientes de tamaño
+  $n_1$ y $n_2$ de poblaciones normales con las varianzas $\sigma_{1}^{2}$ y $\sigma_{2}^{2}$, entonces
+  \[F=\frac{S_{1}^{2}/\sigma_{1}^{2}}{S_{2}^{2}/\sigma_{2}^{2}}=\frac{\sigma_{2}^{2}S_{1}^{2}}{\sigma_{1}^{2}S_{2}^{2}}\]
+  es una variable aleatoria que tiene distribución F con $n_1-1$ y $n_2-1$ grados de libertad
+\end{teorema}
+
 \chapter{Tópicos Añadidos}
 Estos son temas que se asumió los estudiantes tenían conocimientos claros de estos conceptos. Así que el curso fue 
 diseñado sin tener estos temas en cuenta, pero al notar las deficiencias, se hicieron estos breves apuntes de los temas
@@ -697,7 +752,7 @@ Muchas veces se habla de que las medias de los parámetros se distribuyen de man
 pues $\frac{\sqrt{n}(\bar{X_n}-\mu)}{\sigma}=\frac{1}{n}\sum_{i=1}^{n}Y_i$, de ahí viene el comentario. Muchas más notas que es posible uno 
 haya escuchado en un determinado momento se pueden hallar en la demostración de cualquiera de las dos formas del \cref{teo:TLC}.
 
-\section{Distribuciones Especiales}
+\section{Familias de Distribución}
 Usualmente es el tema que se revisa inmediatamente después son las familias de distribución especiales. En su momento fue un tema 
 que se omitió porque los estudiantes afirmaron que conocían del tema. Se notó una cariencia de conocimientos en estos apartados
 después de haberlo diseñado, así que solo se explicaron algunas generalidades.\\
@@ -762,7 +817,7 @@ son de un espectro más variado y utilizadas mayormente en casos de trabajar con
 \end{itemize}
 
 
-\section{Familias Discretas}
+\subsection{Familias Discretas}
 
 \textbf{Binomial} $B(n, \theta)$:\\
 Probablemente la distribución más importante, al menos a nivel histórico, al ser la madre del resto o parte responsable 
@@ -806,7 +861,104 @@ fuese más apropiado.
 \section{ji-cuadrada}
 En 1838 se 'descubrió' la distribución multinomial, que es un caso particular de la $\chi^2$. La importancia de la distribución particular 
 ji-cuadrada yace en su rol en los test de hipótesis con frecuencias y conteos en tablas de contingenencia. En particular se utiliza en 
-pruebas de independencia, bondad de ajusta, intervalos de confianza para confianza muestral. 
+pruebas de independencia, bondad de ajusta, intervalos de confianza para confianza muestral. \\
+Por \cref{teo:jisq} sabemos que si $Z$~$N(0,1) \Rightarrow Z^2$~$X_1^2$. En general, revisitar esa sección de teoremas vale la pena. 
+Un resultado que no se discutió fue que las $\chi^2$ son en realidad un caso particular de la distribución gamma, al grado de que 
+si se modifica ligeramente una $\chi^2$, está se vuelve una gamma. Por ejemplo, si $X$~$\chi^2$ $\Rightarrow cX$~$\Gamma(\frac{n}{2},2c)$.
+Esto último se puede revisar utilizando el método de momentos, donde también se averigua que está distribución tiene media $n$ y varianza 
+$2n$ donde $n$ son los gradso de libertad, por eso posee una especie de linealidad de los grados al sumar variables aleatorias ji-cuadrada, 
+el otro fue un resultado tampoco muy discutido previamente pero si se tiene $X$~$\chi_n^2$ y $Y$~$\chi_m^2$ $\Rightarrow X+Y$~$\chi_{m+n}^2$,
+claro cuando $X$ y $Y$ son variables aleatorias independeintes\\
+A está última propiedad se le llama 'aditividad' y se dice que $\chi^2$ es aditiva. Está propiedad permite integrar observaciones independientes 
+para poder ser probadas conjuntamente. Con esto ya se entiende algo sobre cómo la distribución está ligada a pruebas de asociación de variables,
+independencia, etc. La manera en que se sustentan es que las desviaciones entre observados y esperados que deberían hallarse en las 
+$\chi^2$ de las pruebas de hipótesis, se deben a errores estadísticos. Dependiendo del grado de desviación es si es un mero error estadístico o 
+ya sobrepasa este umbral y representa algo significamnte.\\
+Una pregunta que debería hacerse es entonces qué tiene que ver con categorías y frecuencias, entre otros, porque no es frecuente su uso 
+en cuantitativo común y es que en general, cuando se busca ajustar a través de bondad de ajuste, las distribuciones y valores con los que se 
+trabaja deben de ser positivos, precisamente porque deben ser semejantes a la $\chi^2$ en un cierto sentido, y al ser un cuadrado,
+no posee valores negativos. \\
+Una nota útil sobre las tablas de contingencia que se trabajan en puebas $\chi^2$ con frecuencias o conteos de entradas, es que todos los 
+datos deben estar en una sola categoría, no hay que dejar ambiguedades al momento de separar los datos. Además, cada celda debe tener 
+al menos 5 entradas, ya que el estadístico $\chi^2$ de la prueba se obtiene normalizando la distribución binomial $\frac{x-np}{\sqrt{npq}}$
+(revise las pruebas de proporciones), y está solo es válida para $n$ suficientemente grandes. Si no, hay que combinar filas o columnas, o 
+utilizar una prueba que esté diseñada para trabajar con cantidades de datos pequeños.\\
+Pruebas que no se mencionó antes donde se utiliza $\chi^2$, en particular donde se asume una distribución de este tipo en la 
+hipótesis nula son muchas veces las que tienen que ver con pruebas de varianza, ya que recordemos $\frac{(X-\mu)^2}{\sigma^2}$ es una variable 
+aleatoria con distribución ji-cuadrada, de hecho la $\frac{SCE}{\sigma^2}$ también lo es y es un rostro conocido de regresiones. De manera más 
+particular en LRT, Neyman-Pearson, MCM modal section, $\chi^2$ para normalidad conjunta, wilks $\lambda$, igualdad de varianza de Bartlett, 
+regresión múltiple. De manera natural hay en ingeniería de comunicaciones y robótica, en problemas de señales. 
+
+\subsection{Multinomial y Pruebas}
+La distribución multinomial cuando se tienen $k$ categorías y queremos saber la probabilidad de cada una, es decir
+\[ P_1+P_2+...+P_k=1\]
+Entender está distribución es entender las pruebas $\chi^2$, ya que se fundamentan en buscar los valores esperados de lo previamente notado.
+Por ejemplo, si tuvieramos $p_1=0.1$ como probabilidad de la primer categoría y $n=100$ como la cantidad de muestra o quienes queremos revisar,
+entonces esperaríamos tener $n_1=0.1*100=10$ personas en la primer categoría. La idea detrás de las pruebas $\chi^2$ es proponer valores para 
+$P_1,P_2,...,P_k$ y calcular el esperado para cada 'celda'. 
+
+\begin{observacion}
+  Si la hipótesis es cierta sobre los valores que asumimos para $P_1,P_2,...,P_k$  $\Rightarrow$ las observaciones no deberían desviarse 
+  mucho de los valores esperados 
+\end{observacion}
+
+Aquí la intuición nos invita a pensar que necesitamos de un estadístico de prueba de hipótesis que sea capaz de considerar las $k$ desviaciones.
+Si tuvieramos $k=2$, entonces para $n$ suficientemente grande una binomial se aproxima a una normal estándar, que al cuadrado es una $\chi^2$. 
+De aquí podemos ver que el número apropiado de grados de libertad son las k-categorías más un grado de libertad para cada restricción lineal 
+independiente como pudiera ser $\sum_{i=1}^{k}P_i=1$. De manera opuesta, cuando se estiman parámetros se reducen los grados de libertad en uno,
+también se va a hacer reducciones de grados libertad si se usaron ciertos métodos o formas de recolección de la muestra que pueda afectar la
+independencia de las observaciones. \\
+De aquí debería de aparecer el recuerdo de cuando se tiene una tabla de contingencia con $r$ renglones y $c$ columnas, los grados 
+de libertad para esto son $(c-1)(r-1)$ son porque en realida tendríamos\\
+ $k-1-(c-1)-(r-1)$\\
+ $\quad = rc -c -r +1$\\
+ $\quad = (c-1)(r-1)$\\
+Algo que debe tenerse claro es cómo sería una tabla de contigencia cualquiera, y entender por qué se hacen los productos y procesos que se hacen 
+con la tabla. Consideremos la siguiente tabla para esto
+
+\begin{table}[H]
+  \centering
+  \caption{Tabla de contingencia genérica}
+  \begin{tabular}{{@{}lcccc@{}}}
+    \toprule
+    Categorías & A & B & C & D \\
+    \midrule
+    1 & $P_1P_A$ & $P_1P_B$ & $P_1P_C$ & $P_1P_D$\\
+    2 & $P_2P_A$ & $P_2P_B$ & $P_2P_C$ & $P_2P_D$\\
+    3 & $P_3P_A$ & $P_3P_B$ & $P_3P_C$ & $P_3P_D$\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+Donde las probabilidades de cada celda están dadas por la hipótesis nula y debe cumplirse que $P_A+P_B+P_C+P_D=1$ y 
+$P_1+P_2+P_3=1$ por los comentarios anteriores. Con esto debería cumplirse la estimación de la frecuencia discutida al 
+inicio de la secuencia, que muchas se realiza en su lugar con el $E(n_{ij})=\frac{r_ic_j}{n}$.\\
+
+Otra prueba que se vuelve mucho más clara tas anterior es la famosa $\chi^2$ de Pearson para independencia. Que primero cabe aclarar 
+la versión de 'Yates' es una corrección que se hace al momento de medir las deviaciones, como en la prueba anterior, las desviaciones 
+se van a medir $(O_i-E_i)^2$ donde $O_i$ es el i-ésimo valor observado y $E$ el esperado. La corrección de Yates lo que hace es 
+$(|O_i-E_i|-0.5)^2$ para no sobreestimar la desviación. \\
+La prueba de independencia tiene que como hipótesis nula que las variables son independientes, la alterna es que existe una dependencia. 
+Esto significa que son tests de cola rececha ya que se la rechaza la hipótesis nula si el valor calculado es mayor al titulado. Existe 
+un caso particular que es cuando las muestras vienen de $k$ poblaciones con clasificación dicótomica, lo cual da lugar al sonado 
+estadístico de prueba $\chi_{k-1}^2$ que en la prueba de bondad de ajuste tenía su forma $\chi_{n-1}^2$ dada por $\frac{\sum (O_i-E_i)^2}{E_i}$
+que es un estadístico de prueba usado en la mayoría si no es que en todas las pruebas ji-cuadrada, con ajustes menores como pudiera ser 
+la corrección de Yates o la manera en que se determinan los grados de libertad. 
+\begin{observacion}
+  Recuerde que debe cumplirse que $E_i \geq 5 \quad \forall i$
+\end{observacion}
+Cuando podemos ordenar los datos como 
+\begin{table}[H]
+  \centering
+  \begin{tabular}{@{}l >{\centering\arraybackslash}p{2.2cm}
+                    >{\centering\arraybackslash}p{2.2cm}
+                    >{\centering\arraybackslash}p{2.2cm}@{}}
+    \toprule
+    Verdadero Positivo & Falso positivo \\
+    Verdadero Negativo & Falso Negativo \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+se dice que tenemos una $\chi^2$ $2\times 2$ que normalmente se le conoce como test exacto de Fisher.
 \chapter{Estimación}
 
 \section{Valor Esperado}
