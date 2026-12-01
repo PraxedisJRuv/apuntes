@@ -1115,6 +1115,12 @@ funciones o cómo realizar una aproximación a una cierta fucnión teniendo dato
 útil para trabajar en funciones que es usualmente mucho más práctico. Nuecamente, se está revisando un concepto de fondo 
 dentro de varios métodos. 
 
+\begin{observacion}
+  $f(x)=\frac{1}{\sqrt{2\pi}x}e^{\frac{-(logx)^2}{2}}$ y $g(x)=fx[1+Sen2\pi logx]$ generan la misma distribución de probabilidad en 
+  términos de momentos. De manera gráfica se notan distintas pero aplicando las reglas de momentos y fgms son lo mismo. Un ejemplo claro 
+  de que la unicidad falla. 
+\end{observacion}
+
 \begin{ejemplo}
   De las aproximaciones más sencillas es de la Poisson con Binomial.\\
   Recordemos que $P(X=x)=\frac{e^{-\lambda}\lambda^x}{x!}$ para $x=0,1,2,...$\\
@@ -1350,9 +1356,138 @@ que podamos intuir entre qué valores están nuestros datoses decir, $P(|z|\leq 
 $-a\leq \frac{\bar{X}-\mu}{\sigma/\sqrt{n}} \leq a$ por TLC y recordando queremos ver dónde está la media\\ 
 $-a\frac{\sigma}{\sqrt{n}}\leq \bar{X}-\mu \leq a\frac{\sigma}{\sqrt{n}} $
 $-a\frac{\sigma}{\sqrt{n}}-\bar{X} \leq \mu \leq \bar{X} + a\frac{\sigma}{\sqrt{n}}$\\
-Lo cual termina determinando que el intervalo de confianza para $\mu$ es
+Lo cual termina determinando que el intervalo para $\mu$ es
 \[ \conj{\bar{X}-a\frac{\sigma}{\sqrt{n}}\leq \mu \leq \bar{X}+a\frac{\sigma}{\sqrt{n}}} \]
 
+\chapter{Pruebas}
+
+\section{Intervalos de Confianza}
+Más adelante que se tengan más claro los conceptos se dirá la razón de por qué es necesaria la estimación de intervalos. Comúnmente se dice que 
+la estimación puntual falla en dar información sobre el tamaño del error en la estimación, lo cual es cierto. No da está información de 
+una manera estandarizable o no lo da, esto queda más clara con la manera en que se describe cómo falla está clase de mediciones para 
+estimaciones puntuales.
+
+\begin{definicion}[\termino{Intervalo Estimado}]
+  Un intervalo estimado de $\theta$ es cualquier par de funciones $L(x_1, ..., x_n)$ y $U(x_1, ..., x_n)$, de una muestra que satisface que 
+  $L(X)\leq U(X)$ $\forall x \in X$. Si $X=x$ es observado, la inferencia $L(X)\leq \theta \leq U(X)$ es hecha.
+\end{definicion}
+De momento no se ha empleado el término 'confianza' junto al de intervalo, esto es porque primero debe entenderse la estimación de un 
+intervalo de manera general. La definición anterior recuerda mucho a conceptos de Análisis como el teorema del 'sandwich', u otros tantos 
+que pueden hayarse desde el capítulo 4 del Rudin, tal vez incluso desde antes en las secciones de sucesiones. Pero en general es una idea 
+muy intuitiva, es el ver que si algo está debajo de algo pudieramos hallar lo que buscamos en medio. Es como si quisieramos ver el precio 
+medio de un cierto producto, digamos una licuadora, para esto vamos a observar valores muy bajos en tiendas de segunda mano, o ciertas 
+marcas, pero a su vez vamos a encontrar precios muy elevados para las licuadoras, entonces sabemos que el precio medio de las licuadoras 
+estará en medio, no puede ser más bajo que las de segunda mano, ni más caro que las de más alta gama. Hacer un intervalo de estimación 
+es eso. Esta es la base más práctica de la estadística inferencial. 
+
+\begin{definicion}[\termino{Probabilidad Cubriente}]
+  Para un intervalo $[L(X), U(X)]$ de $\theta$, la probabilidad que $[L(X), U(X)]$ cubra $\theta$ es llamada 
+  probabilidad curbiente y se denota como $P_\theta (\theta \in [L(X),U(X)])$ o $P(\theta \in [L(X),U(X)]|\theta)$
+\end{definicion}
+Para ser más claros y poder reportar nuestros resultados, sería de interés mencionar de alguna forma que tan 'probable' es que en 
+efecto el intervalo que estamos dando es verdad. Volviendo al ejemplo de las licuadoras, imaginemos que solo tomamos en cuenta 
+comercios de gama baja y segunda mano, entonces nuestro intervalo de precios sería muy angosto y sesgado a precios bajos, donde tal 
+vez el precio medio de la licuadora real no está ahí. De la misma forma podríamos habernos fijado solo en gamma alta y tener precios demasiado 
+altos, lo que también excluiría la media real.\\
+\begin{observacion}
+  Hay una pregunta que uno debería hacerse y es por qué es importante dar los resultados en un intervalo y no puntualmente. Esto se 
+  debe a un resultado de la teoría de probabilidad, pero de manera más general, a uno de teoría de la medida que dice 
+  \[P(q\in\Q \cap [0,1])=0 \]
+  La probabilidad de tomar un número cualquiera de los números racionales en el intervalo $[0,1]$ es 0. Este resultado se puede 
+  interpretar en este caso como si dieran una lista infinita de posibles valores (tantos como $\Q$) de algo que buscan estimar,
+  jamás adivinarían el número exacto. Por eso la estimación puntual es descartada más que para valores descriptivos y para construir las 
+  estimaciones para intervalos. 
+\end{observacion}
+
+\begin{ejemplo}
+  Tomemos $X_1,X_2,X_3,X_4$ iid $N(\mu, 1)$, donde buscamos estimar $\mu$. 
+  Un intervalo en el que podemos pensar con estos teniendo desviación 1, es 
+  $[\bar{X}-1,\bar{X}+1]$. La probabilidad cubriente entonces sería 
+  \[ P(\mu \in [\bar{X}-1, \bar{X}+1])=P(\bar{X}-1 \leq \mu \bar{X}+1)\]
+  \[ = P(-1\leq \bar{X} - \mu \leq 1) \]
+  Ahora se haría un 'truco' que es dividir la desigualdad entre un medio. Se elige está cantidad porque $\frac{\sigma}{\sqrt{n}}=\frac{1}{\sqrt{4}}$ y 
+  buscamos que la variable de en medio de la desigualdad tenga la forma $ \frac{\bar{X}-\mu}{\sigma/\sqrt{n}} $ por \cref{teo:TLC}. Haciendo 
+  este 'truco'
+  \[ = P(-2 \leq \frac{\bar{X}-\mu}{\sigma/\sqrt{4}} \leq 2 ) \]
+  Que por TLC $=P(-2\leq Z \leq 2)$ y que un valor de una normal esté entre dos desviaciones estándar se dice que tiene una probabilidad al rededor del 
+  95\%. Así que $[\bar{X}-1,\bar{X}+1]$ tiene una probabilidad cubriente del 95\% para $\mu$, ergo e coeficiente de confianza es 95\%.
+\end{ejemplo}
+
+Un intervalo estimado con coeficiente de confianza, es un intervalo de confianza.
+
+\begin{definicion}[\termino{Intervalo de Confianza}]
+  Para un estimador de intervalo $[L(X), U(X)]$ de $\theta$, el intervalo de confianza (coeficiente de confianza)
+  es \[inf_\theta P_\theta (\theta \in [L(X),U(X)])\]
+  'El mejor de los peores casos', la máxima cota inferior.
+\end{definicion}
+
+Una vez se comienza a hablar de intervalos de confianza, viene consigo a la discusión el nivel de confianza, que es precisamente esa 
+proabilidad del ínfimo, de el más grande de los valores más pequeños de haber acertado. Esto es porque hay varias maneras de medir 
+esa probabilidad y muchas cuestiones a considerar por eso de los probabilidades más bajas en cada forma de estimar, se considera la 
+más alta de esas más bajas. Ese es el nivel de confianza, que es el valor que comúnmente se le llama $\alpha$ y comúnmente aprendemos 
+que 'en una prueba de dos colas consideramos $\alpha/2$, esto es muy práctico y escencialmente consistente y no tiene nada particularmente malo 
+pero debería estar la pregunta de por qué, por qué siempre. La verdad es que es esto, es la practicidad y consistencia porque no siempre es 
+la mejor manera, eso se argumenta a través del siguiente resultado.
+
+\begin{teorema}
+  Sea $T$ un estadísitico con fpa continua $F_T (t| \theta)$. Sea $\alpha_1 +\alpha_2 = \alpha$
+  con $\alpha \in (0,1)$ fijo. Supongamos que para cada $t\in T$, loas funciones $\theta_L (t)$ y $\theta_u (t)$
+  pueda difinirse de la siguiente manera 
+  \begin{enumerate}
+    \item Si $F_T (t| \theta)$ es decreciente de $\theta$ para cada $t \in T$ las funciones $\theta_L (t)$ y $\theta_u (t)$ pueda definirse de la siguiente forma $F_T(t|\theta_U (t))=\theta_1$, $F_T(t|\theta_L (t))=\theta_2$
+    \item Si $F_T (t| \theta)$ es una función creciente de $\theta $ para cada $t$ defina $\theta_L (t)$ y $\theta_u (t)$ para $F_T(t|\theta_U (t))=\theta_1$, $F_T(t|\theta_L (t))=\theta_2$
+  \end{enumerate}
+  $[\theta_L (t), \theta_u (t)]$ es un intervalo de confianza de $1- \alpha$ para $\theta$
+\end{teorema}
+Un resultado muy interesante de anlizar y discutir para entender cómo funcionar los niveles de confianza en una prueba de hipótesis. 
+
+\section{Método del Pivote}
+  Si bien este método a nivel práctico no es usado, es la manera en la cual se contruyeron las pruebas de hipótesis y de estimación más usadas
+  es de interés más teórico que práctico pero vital para entender cómo funcionan realmente las pruebas de hipótesis. 
+\begin{definicion}[\termino{Pivote}]
+  Una variable aleatoria $Q(X,\theta)=Q(x_1,...,x_n, \theta)$ es un pivote si la distribución de $Q(X, \theta)$ es independiente de todos los
+  parámetros, es decir, si $X$ tiene un distribución $F(x|\theta)$ entonces $Q(X, \theta)$ tiene la misma distribución de todos los valores de $\theta$.
+\end{definicion}
+El punto del pivote es hallar o construir una variable con una distribución que entendamos con los valores de la muestra con los que contamos, 
+debe ser una variable conveniente para poder manipularla apropiadamente para darle una forma adecuada a la estimación. Esto quedará más claro 
+con el ejemplo, pero primero notemos que a pesar de la notación de $Q(X, \theta)$, por la definición este no depende de $\theta$.
+Además, La técnica de construcción de conjuntos de confianza a través de los pivotes consiste en hallar un pivote $Q$ y un conjunto $A$ 
+tal que $\{\theta : Q(x, \theta) \in A\}$ es un conjunto estimado de $\theta$. No hay método universal.
+
+\begin{lema}[Método del Pivote]
+    \begin{enumerate}
+        \item Identificar $Q$ la variable aleatoria y su distribución. 
+        \item Plantear la probabilidad $P(a \leq Q \leq b)=1- \alpha $ para valores críticos de a y b en la distribución Q
+        \item Despejar el parámetro $\theta$ hasta tener $P(L \leq Q \leq U)=1- \alpha$.
+    \end{enumerate}
+\end{lema}
+
+\begin{ejemplo}
+  Tomemos $X_1,...,X_n$ variables aleatorias iid $N(\mu, \sigma^2)$, entonces podemos determinar que $\frac{\bar{X}-\mu}{\sigma/\sqrt{n}}$
+  es un pivote para estimar la media siempre que conozcamos $\sigma^2$.\\
+  Consideremos $a$ una constante cualquiera y recordemos los teoremas \cref{teo:tstd} sobre la distribución t-stundent. Así que con $\sigma^2$
+  conocida tenemos garantía de que $\frac{\bar{X}-\mu}{\sigma/\sqrt{n}}$~$N(\mu, \sigma^2)$, por lo que 
+  \[P(-a\leq \frac{\bar{X}-\mu}{\sigma/\sqrt{n}} \leq a) = P(-a \leq Z \leq a)\] 
+  De manera más concreta, es la probabilidad de que 
+  \[\mu \in \conj{\bar{X}-\frac{a\sigma}{\sqrt{n}} \leq \mu \leq \bar{X}+\frac{a\sigma}{\sqrt{n}}}\]
+  Hasta aquí no hay ningún nivel de confianza y tiene que ver con $a$, este valor lo fijamos con respecto al nivel de confianza. ¿Cómo 
+  fijamos el valor de que un valor Z con respecto a un nivel de confianza? La pregunta se responde sola y por ello $a$ es reemplazada con 
+  $Z_{\alpha/2}$, el medio se usa porque se están revisando extremeos inferiores y superior con lo que hicimos y tiene que ver con el 
+  teorema anteriormente mencionado, por lo que tendríamos un intervalo de nivel confianza $1-\alpha$
+\end{ejemplo}
+En caso de que $\sigma^2$ no sea conocida haríamos lo mismo pero sabiendo que $\frac{\bar{X}-\mu}{\sigma/\sqrt{n}}$~$t_{n-1}$. Esto también 
+va a estar dado por los tamaños de muestra y otras cuestionas, pero ya con este método del pivote se aclara de dónde provienen las pruebas 
+de diferencia de medias y de manera similar se van a construir todas las estimaciones, entender esto sirve para entender todas las estimaciones.
+Pudiera verse desde que aquí junto a los teoremas de \cref{teo:jisq} que las pruebas de estimación de varianza trabajan con $\chi^2$ para 
+garantizar intervalos de confianza. 
+
+\begin{observacion}
+  Hay un problema con los intervalos de confianza y es cuando se hace una estimación con un estimación y no se hace una corrección. 
+  Digamos que estimamos una media con IC del 95\% y después hacemos otra estimación usando esa media con otro 95\%. El problema yace en que 
+  ese último 95\% depende del anterior, se va a acumulando un error y tendríamos IC de $(95\%)(95\%)$~90\%. 
+  Esto lo manejan automáticamente algunos softwares estadísticos muchas veces, además de que se tienen ajustes para todo tipo de estimaciones o 
+  se contruyeron teniendo alguna de estas cuestiones en cuenta. 
+\end{observacion}
 \chapter{ANOVA}
 
 \section{Bases}
