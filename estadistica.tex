@@ -1443,7 +1443,8 @@ Un resultado muy interesante de anlizar y discutir para entender cómo funcionar
 
 \section{Método del Pivote}
   Si bien este método a nivel práctico no es usado, es la manera en la cual se contruyeron las pruebas de hipótesis y de estimación más usadas
-  es de interés más teórico que práctico pero vital para entender cómo funcionan realmente las pruebas de hipótesis. 
+  es de interés más teórico que práctico pero vital para entender cómo funcionan realmente las pruebas de hipótesis. La clave es hallar una 
+  variable aleatoria cuya distribución no dependa de un parámetro, esa es la cantidad pivotal o pivote.
 \begin{definicion}[\termino{Pivote}]
   Una variable aleatoria $Q(X,\theta)=Q(x_1,...,x_n, \theta)$ es un pivote si la distribución de $Q(X, \theta)$ es independiente de todos los
   parámetros, es decir, si $X$ tiene un distribución $F(x|\theta)$ entonces $Q(X, \theta)$ tiene la misma distribución de todos los valores de $\theta$.
@@ -1475,11 +1476,18 @@ tal que $\{\theta : Q(x, \theta) \in A\}$ es un conjunto estimado de $\theta$. N
   $Z_{\alpha/2}$, el medio se usa porque se están revisando extremeos inferiores y superior con lo que hicimos y tiene que ver con el 
   teorema anteriormente mencionado, por lo que tendríamos un intervalo de nivel confianza $1-\alpha$
 \end{ejemplo}
-En caso de que $\sigma^2$ no sea conocida haríamos lo mismo pero sabiendo que $\frac{\bar{X}-\mu}{\sigma/\sqrt{n}}$~$t_{n-1}$. Esto también 
+En caso de que $\sigma^2$ no sea conocida haríamos lo mismo pero sabiendo que $\frac{\bar{X}-\mu}{\sigma/\sqrt{n}}$~$t_{n-1}$, que 
+es un pivote porque la distribución t solo depende de los grados de libertad y no de $\mu$ y $\sigma^2$. Esto también 
 va a estar dado por los tamaños de muestra y otras cuestionas, pero ya con este método del pivote se aclara de dónde provienen las pruebas 
 de diferencia de medias y de manera similar se van a construir todas las estimaciones, entender esto sirve para entender todas las estimaciones.
 Pudiera verse desde que aquí junto a los teoremas de \cref{teo:jisq} que las pruebas de estimación de varianza trabajan con $\chi^2$ para 
-garantizar intervalos de confianza. 
+garantizar intervalos de confianza. \\
+En general hay tres tipos principales de estimaciones y todas tienen una manera particular de construir el pivote
+\begin{itemize}
+  \item \textbf{Locación:} Cuando queremos 'localizar' un valor en un intervalo, como en los ejemplos se hizo con la media, lo que dio $\bar{X}-\mu$.
+  \item \textbf{Scale:} Cuando los datos se quieren normalizar o manipular en una misma escala consistente que resulta en $\frac{\bar{X}}{\sigma}$
+  \item \textbf{Locación Escala:} Mezcla de ambos que resulta en el usado $\frac{\bar{X}-\mu}{\sigma}$ lo cual hace la media 0 y ajusta la varianza, le da su forma de normal o t, según sea el caso.
+\end{itemize}
 
 \begin{observacion}
   Hay un problema con los intervalos de confianza y es cuando se hace una estimación con un estimación y no se hace una corrección. 
@@ -1488,6 +1496,24 @@ garantizar intervalos de confianza.
   Esto lo manejan automáticamente algunos softwares estadísticos muchas veces, además de que se tienen ajustes para todo tipo de estimaciones o 
   se contruyeron teniendo alguna de estas cuestiones en cuenta. 
 \end{observacion}
+
+Para la diferencia de medias es en rasgos generales, una sustiución de lo que se hizo antes, ya que lo que se estima es la distancia que 
+existe entre las medias que también se están estimando. La gracia de construir la prueba así es que se evita lo anterior que se observaba, 
+de esta forma no se acumula error ya que en la construcción se engloba la estimación de la diferencia y las medias per se. en este caso 
+la $Z=\frac{(\bar{X_1}-\bar{X_2})-(\mu_1-\mu_2)}{\sqrt{\frac{\sigma_1^2}{n_1}+\frac{\sigma_2^2}{n_2}}}$.\\
+La confianza ya viene de este valor de normal estándar ya que 
+\[ P(|Z|\leq Z-{\alpha/2})=1-\alpha \]
+Que es al final la desigualdad que hemos estado revisando durante toda esta sección. De manera general todas las pruebas paramétricas se contruyen 
+algo similar a esto, de ahí una de las aplicaciones destacadas el TLC. El problema es que cuando no se puede usar TLC en algunas de estás pruebas 
+para la desviación debe calcularse un 'pooling estimator' usualmente como 
+\[ S_p=\frac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2} \]
+Ya que $\frac{(n_1-1)S_1^2}{\sigma^2}+ \frac{(n_2-1)S_2^2}{\sigma^2}=\frac{(n_1+n_2-2)S_p^2}{\sigma^2}$. La $p$ es precisamente por 'pooling'. \\
+Para estimar proporciones, probabilidades, porcentajes o  tasas, es necesaria la distribución binomial que posee un 
+resultado análogo a al TLC que es la aproximación a un normal con un binomial, tomando la variable 
+\[ Z=\frac{X-n\theta}{\sqrt{n\theta (1-\theta)}} \]
+Si nos fijamos bien, es escencialmente lo mismo que el anterior caso con la variable de forma de una t. De hecho, las estimaciones 
+y todo son análogas con base a la manera en que se calculan las medias, varianza, diferencias en la binomial. 
+
 \chapter{ANOVA}
 
 \section{Bases}
@@ -1497,8 +1523,46 @@ El concepto escencial de ANOVA yace en la pregunta ¿Cómo consigo la mayor cant
 mayor cantidad de poblaciones con la menor cantidad de observaciones?\\
 Para resolver la pregunta se plantea un modelo similar al que se utiliza en regresiones; 
 $y_{ij}=\theta_i + \epsilon_{ij}$ con $i=1,...,k$ y $j=1,...,n_i$ comunmente entendido como $k$ tratamientos 
-y $n_i$ como las observaciones del $i$-ésimo tratamiento. 
+y $n_i$ como las observaciones del $i$-ésimo tratamiento. \\
+Previo a la discusión de las pruebas ANOVA, hay que tener en cuenta o repasar una serie de conceptos que no son para nada 
+ajenos en un ambiente donde se realiza investigación o hay una ligera cercanía a la experimientación 
 
+\begin{itemize}
+        \item Experimento
+        \item Unidad experimental
+        \item Variable respuesta
+        \item Factor
+        \item Factores controlables, no controlables, de estudio
+        \item Niveles
+        \item Error aleatorio y experimental
+        \item Tratamiento
+        \item Réplica
+\end{itemize}
+
+ A su vez hay que tener en cuenta el proceso general de trabajo en una diseño experimental, dicho proceso se realiza siempre junto con 
+ una prueba ANOVA
+    \begin{itemize}
+        \item Pleaneación \begin{enumerate}
+            \item Planteamiento del problema
+            \item Definir factores
+            \item Definir variable respuesta
+            \item Definir el diseño experimental
+            \item Organización de trabajo de campo
+            \item Matriz de diseño
+        \end{enumerate}
+        \item Implementación \begin{enumerate}
+            \item Implementar matriz de diseño
+            \item Registro de observaciones
+            \item Organizar datos
+        \end{enumerate}
+        \item Ánalisis de Resultados \begin{enumerate}
+            \item Establecer Hipótesis
+            \item ANOVA y otras pruebas estadísticas
+            \item Elaborar reporte y conclusiones
+        \end{enumerate}
+    \end{itemize}
+Una manera estándar en la que vale ordenar los datos es la siguiente, es la manera general y la manera específica en la que se hará 
+el ordenamiento en un diseño completamente al azar, que discutiremos más adelantes.
 \begin{table}[H]
   \centering
   \caption{Ordenamiento usual de observaciones en ANOVA}
@@ -1544,7 +1608,7 @@ El modelo del ANOVA es muy intuitivo pero no es identificable.
   hay $k+1$ parámetros pero solo hay $k$ medias, donde podemos entender la estimación de las $k$ medias de los $k$ tratamientos
   $E(Y_{ij})$ para $i=1,...,k$, entonces existe un elemento de $(\mu, \tau_1, ..., \tau_k)$ con distribucion repetida porque son 
   las medias de tratamientos y la población general dentro del modelo, por eso $\sum_{i=1}^{k} \tau_i=0$ es una hipótesis para garantizar
-  la estimación de $k$ parámetros
+  la estimación de $k$ parámetros.
 \end{observacion}
 
 \begin{observacion}[Hipótesis ANOVA]
@@ -1560,7 +1624,7 @@ El modelo del ANOVA es muy intuitivo pero no es identificable.
 
 Sin independencia y normalidad solo podríamos hacer estimación puntual que minimice varianza. siempre
 que tengamos tamaños de muestra razonables y poblaciones no muy asimétricas, se puede llegar a hacer uso del 
-CLT. Para poblaciones no normales pueden llegar a hacerse uso de transformaciones y cosas no tan sencillas para
+TLC. Para poblaciones no normales pueden llegar a hacerse uso de transformaciones y cosas no tan sencillas para
 poder seguir usando este método.\\
 La homogeneidad de varianzas garantiza el poder hacer uso de transformaciones no lineales para evitar 
 que no-violen las condiciones ANOVA. Por ejemplo, las transformaciones Box-Cox también garantizan robustez, 
@@ -1589,6 +1653,200 @@ hipótesis más específicas. Se usan empleando los conceptos clásicos de combi
 $\sum a_it_i \quad | \quad \sum a_i=0$. Va muy de la mano con el enfoque unión-Intersección
 para diseño de hipótesis que tampoco se curbió. Hay un mundo de detalle en este campo pero no fue
 vital, normalmente con entender el concepto de particionar un conjunto basta.\\
+
+\section{Diseño Completamente al Azar}
+Para trabajar apropiadamente las pruebas ANOVA se han establecido 'diseños' a corde al tipo de experimento que se esté buscando 
+evaluar. Estos diseños son al final una metodología que toma en cuenta la naturaleza del experimento en sus cálculos para dar 
+un resultado apropiado. El más escencial es el llamado 'Completamente al Azar' que busca evaluar un tratamiento que se aplica a 
+distintos grupos de manera Completamente al azar y teniendo las misma cantidad de réplicas para cada grupo. Para esto último existen ajustes 
+para los que tomar en cuenta lo que se llama experimentos 'desbalanceados'.\\
+Una ve teniendo el diseño experimental bien constituido, sabiendo claramente qué se va a medir cómo, de qué. Teniendo en cuenta 
+todos los aspectos logísticos y demás, se debe construir una '\termino{matriz de diseño}' que no es más que un esquema de apoyo 
+para llevar un control de la implementación y posteriormente de la recolección y organización de los datos. Particularmente construida para 
+que sea lo más aleatoria y evitar sesgos. La matriz de diseño completamente al azar se elabora de la siguiente forma:
+\begin{enumerate}
+        \item Representar en una tabla $n$ casillas, para las $n$ unidades experimentales
+        \item Asignar aleatoriamente un tratamiento a cada unidad experimental
+        \item Númerar las unidades experimentales 
+\end{enumerate}
+
+Después de esto es la organización de los datos como se había ejemplificado anterioremente, donde cada columna es para un tratamiento.
+Lo cuál es práctico para identificar fácilmente cuáles valores deben sumarse y obtener las medias, etc. Notemos los principales cálculos 
+y medidas en cualquier ANOVA
+
+\subsection{Medidas}
+Si tenemos $k$ tratamientos, la media del $i$-ésimo tratamiento está dado por 
+\[ \bar{Y_i}=\frac{Y_{i.}}{n_i}=\frac{\sum_{j=1}^{n_i}Y_{1j}}{n_i} \]
+La notación con $.$ es útil para denotar sumas ya sea en columnas o filas, noralmente las 
+columnas representan los tratamientos y las filas los renglones. El ejemplo donde es más útil es para representar la suma 
+totales 
+\[ Y_{..}=\sum_{i=1}^{k}\sum_{j=1}^{n_i}Y_{ij} \Rightarrow \quad \bar{Y}=\frac{Y_{..}}{n} = \mu \]
+Es la $\mu$ del modelo que representa la media muestral de todos los datos con la cuál se van a contrastar las medias de cada tratamiento.
+El modelo general de hecho, podemos reescribirlo en términos de desviaciones de la siguiente forma 
+\[Y_{ij}-\bar{Y}=(Y_{ij}-\bar{Y_i})+(\bar{Y_i}-\bar{Y}) \]
+Donde serían en orden de los términos, las desviación totales, desviación del error, desviación de los tratamientos. El 
+problema de querer interpretar todo a través de desviaciones sencillas es que no puede intepretarse porque como se ve en los 
+cursos de probabilidad, esto debería de dar 0 y podemos notarlo si 
+\[ \sum_{i=1}^{k}\sum_{j=1}^{n_i}(Y_{ij}-\bar{Y}) = \sum_{i=1}^{k}\sum_{j=1}^{n_i}Y_{ij}-n\bar{Y} = Y_{..}-n\bar{Y} \]
+\[ n\bar{Y} - n \bar{Y} = 0 \]
+Con 0 no es interpretable, así que se deben usar las sumas de cuadrados, las desviaciones como normalmente se trabajan y no las sencillas.
+
+\[ \sum_{i=1}^{k}\sum_{j=1}^{n_i}(Y_{ij}-\bar{Y})^2 \]
+\[ = \sum_{i=1}^{k}\sum_{j=1}^{n_i}(Y_{ij}-\bar{Y_i})^2 + \sum_{i=1}^{k}\sum_{j=1}^{n_i}(\bar{Y_i}-\bar{Y})^2 + 2 \sum_{i=1}^{k}(\bar{Y_i}-\bar{Y})\sum_{j=1}^{n_i}(Y_{ij}-\bar{Y_i}) \]
+
+Esta expresión la podemos reescribir como $SCT=SCE+SCTr$ donde $SCT$ son la suma de cuadrados totales, $SCE$ la suma de cuadrados del error, 
+$SCTr$ la suma de cuadradas de los tratamientos. El revisar la distribución de estás variables y lo que compone el modelo es de interés y 
+la base de la justificación. \\
+Recordemos que \cref{teo:TLC} nos da como resultado que las medias muestrales tienen distribución normal, $\bar{Y_{i}}$~$N$. 
+TLC también aplica a $\mu$ o $\bar{Y}$, pero particularmente, también aplica a para los errores aleatorias. Entonces, $(Y_{ij}-\bar{Y_i})$~$N$
+que por teoremas de \cref{teo:jisq} $(Y_{ij}-\bar{Y_i})^2$~$\chi^2$, lo que implica que $SCE$~$\chi_{n-k}^2$. De manera análoga tendríamos que 
+$SCTr$~$\chi_{k-1}^2$ y $SCT$~$\chi_{n-1}^2$. Que puede razonarse de lo anterior o de manera más clara sustituyendo de la sustitución en 
+la expresión de la suma de cuadrados. $\chi_{n-1}^2=\chi_{n-k}^2+\chi_{k-1}^2$.\\
+Ententiendo esto, queda clara que los promedios de las sumas de cuadrados se obtienen dividiendo las sumas de cuadrados con respecto a 
+sus grados de libertad correspondientes, lo que da los llamados 'cuadrados medios'. Por ejemplo, los cuadrados medios de los tratamientos 
+$CMTr=\frac{SCTr}{k-1}$ o los cuadrados medios del error que son una de las medidas más importantes que se obtiene como $CME=\frac{SCE}{n-k}$.
+Como lo que se hace es comparar la proporción de las desviaciones medias causadas por los tratamientos con respecto al error. Si la proporción da un número 
+muy grande significa que los tratamientos están presentando desviaciones mucho mayores al error, lo que significa que son precisamente los tratamientos la fuente 
+de variación. Si el número es pequeño es simplemente que las variaciones de los datos se pueden atribuir a los errores aleatorios. De aquí es de 
+donde se determina el estadístico de prueba 
+\[ \frac{CMTr}{CME}=\frac{\frac{SCTr}{k-1}}{\frac{SCE}{n-k}}=\frac{\frac{\chi_{k-1}^2}{k-1}}{\frac{\chi_{n-k}^2}{n-k}}=F_{k-1,n-k} \]
+
+Entonces nuestro criterio de la prueba va a realizarse con una probabilidad $p$ que sería el nivel de significancia observado, en este caso 
+debería ser ya intuitivo que este valor $p$ no es más que la probabilidad $P(F_{k-1,n-k} \geq F)$ donde $F$ es el valor que viene de hacer el cociente 
+$\frac{CMTr}{CME}$. Si la $F$ que nosotros estámos calculando es demasiado grande, significa que los tratamientos están provocando mucha variación, mucha 
+más que el error y como consecuencia es poco probable que la distribución teórica que debería tener el cociente si todo es balanceado, es 
+decir $F_{k-1,n-k}$ sea en efecto mayor o igual que la $F$ calculada. Por eso si $p \leq \alpha$, se considera que el resultado es estadísticamente 
+significativo.
+
+\subsection{Evaluación}
+Teniendo claro la obteneción de todas las medidas necesarias para realizar una prueba ANOVA, debería ser algo claro como trabajarlas, pero 
+de cualquier forma se hace la sugerencia de trabajar con la siguiente tabla, la cual se vuelve muy práctica y conveniente incluso para otros
+diseños. 
+
+\begin{table}[H]
+  \centering
+  \caption{Tabla de ANOVA DCA.}
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    Fuentes de Variación & S.C. & Grados de Libertad & C.M. & E.P. & p-valor \\
+    \midrule
+    Tratamientos & $SCTr$ & $k-1$ & $CMTr$ & $\frac{CMTr}{CME}$ & $P(F_{k-1,n-k} \geq F)$\\
+    Errores & $SCE$ & $n-k$ & $CME$ & - & - \\ 
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Diseño por Bloques DBA}
+El DCA tiene varias limitantes, entre las que se encuentra el que solo considera que un tratamiento es la fuente de variación y puede ser 
+que al momento de obtener las SCE está salga bastante elevada, anormalmente elevada, lo que significa que hay algo más que el error y que 
+los tratamientos que lo haga variar. Cuando intuímos que hay algo concreto que lo está haciendo variar, podemos delimitarlo en nuestro experimento 
+y no estamos seguros que provoque una variación estadísticamente significativa porque no hay evidencia previa que respalde esto, se introduce 
+esta fuente de variación como un '\termino{efecto de bloqueo}', que no es más que una variable que posiblemente esté afectando las variaciones 
+en los resultados de las unidades experimentales.\\
+Un ejemplo pudiera ser si se está midiendo el consumo de gasolina según el tipo de vehículo,
+digamos automóvil, camioneta pickup, camioneta suburban, automóvil compacto. Puede ser que la marca del vehículo también afecte así que se introduce 
+como factor de bloqueo porque tal vez no hay evidencia estadística previa para trabajar esto. \\
+Al introducir un nuevo factor de variación el modelo debe modificarse, por lo que ahora construimos 
+\[ Y_{ij} = \mu + \tau_i + \beta_j + \epsilon_{ij}\]
+donde $\beta_j$ es el $j$-ésimo bloque. Es decir, tenemos una sola variable que designamos como un efecto de bloqueo y varias categorías o bloques de esta,
+retomando el ejemplo de los vehículos, los bloques serían cada marca de vehículo. Cabe resaltar que ahora se está estimando el efecto 
+de tratamientos y efecto de bloqueo, así que la hipótesis ahora son un par dividido en una principal y una secundaria. 
+  \begin{enumerate}
+        \item Principal \begin{itemize}
+            \item $H_0 : \tau_i =0$
+            \item $H_1 :$ al menos existe un $\tau_i \not = 0$
+        \end{itemize}
+        \item Secundaria \begin{itemize}
+            \item $H_0 : \beta_j =0$
+            \item $H_1 :$ al menos existe un $\beta_j \not = 0$ 
+        \end{itemize}
+  \end{enumerate}
+
+Ambas hipótesis deben probarse a la par, por lo que hay que modificar también la manera de elaboración de la 
+matriz de diseño. 
+
+  \begin{enumerate}
+        \item Hacer tabla $b$x$k$ en donde cada renglón representa un factor de bloqueo.
+        \item Asignar al azar los $k$ tratamientos en cada bloque
+        \item Aliatorizar el orden de los renglones
+        \item Numerar las unidades experimentales
+  \end{enumerate}
+
+\begin{table}[H]
+  \centering
+  \caption{Tabla de ANOVA DBA.}
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    Fuentes de Variación & S.C. & Grados de Libertad & C.M. & E.P. & p-valor \\
+    \midrule
+    Tratamientos & $SCTr$ & $k-1$ & $CMTr$ & $\frac{CMTr}{CME}$ & $P(F_{k-1,GLE} \geq F)$\\
+    Bloques & $SCB$ & $b-1$ & $CMB$ & $\frac{CMB}{CME}$ & $P(F_{b-1,GLE}\geq F)$\\
+    Errores & $SCE$ & $(n-1)(k-1)$ & $CME$ & - & - \\ 
+    Total & $SCT$ & $n-1$ & - & - & - \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+La mayor limitante de este tipo de diseño es que solo toma en cuenta un posible efecto de bloqueo. Esto se soluciona con diseños 
+adicionales que no fueron discutidos a detalle durante el curso. Los siguientes son diseños que solucionan esto además de solucionar 
+también la limitante de los diseños DCA de contar con un solo tratamiento principal. La idea de todos sigue siendo muy similar y teniendo 
+claro los diseños más básicos debería de darse uno la idea de cómo añadir más fuentes de variaciones, o hacer correcciones para cuando los tratamientos 
+están balanceados en base a réplicas. 
+  \begin{itemize}
+        \item Diseño en bloques incompletos
+        \item Diseño en cuadro latino (2 bloques)
+        \item Diseño en cuadro grecolatino (3 bloques)
+        \item Diseño factorial (Para $n$-facotres)
+  \end{itemize}
+
+\section{Diferencia de Medias}
+El detalle que tienen las pruebas ANOVA es que solo destacan que existe una diferencia entre las medias de los tratamientos, 
+no destacan cuál o cuáles son diferentes, ni aquellas que son 'mejores' a los criterios que estemos buscando evaluar. Para 
+esto se desarrollaron los métodos para medir la diferencia de medias. Existen muchos métodos y cada uno es distinto entre sí 
+en cuanto los criterios que tiene para considerar que las medias sean estadísticamente iguales o descartar esto. Aquí 
+se discutirá brevemente algunos de los métodos más comúnes y prácticos.
+
+\subsection{Método de Duncan}
+\begin{enumerate}
+  \item Calcular medias de los $k$ tratamientos.
+  \item Ordenarlas de mayor a menor según lo que se busque identificar.
+  \item Calcular $S_y=\sqrt{\frac{CME}{r}}$ $r$ de réplicas de cada tratamiento si es debalanceado.
+  \item Dado $\alpha$ y GLE, buscar en tabla valores $r_p$ para $p=2,...,k$.
+  \item Calular $R_p=S_{\bar{y}}r_p$ $p=2,...,k$.
+  \item $p=k$ Calcular Rango $|\bar{y_1}-\bar{y_2}|$ si $R\geq R_p \Rightarrow$ las medias son diferentes, así que eliminamos la media en el extremo 'mejor'.
+\end{enumerate}
+
+\subsection{Tukey}
+Este y los siguientes métodos siguen una metodología muy similar a la de Duncan, lo que cambia es el estadístico de la prueba. A fin 
+de cuentas el objetivo es el mismo, solo cambia el matiz en el que se selecciona la 'mejor' media, aquellas que buscamos y aquellas que 
+buscamos descartar.
+\begin{enumerate}
+  \item Calcular medias de los $k$ tratamientos.
+  \item Ordenarlas de mayor a menor según lo que se busque identificar.
+  \item Calcular $S_{\bar{y}}=\sqrt{\frac{CME}{r}}$.
+  \item Buscar el valor $q_\alpha(k, GLE)$ para $p=2,...,k$.
+  \item Calcular $T=S_yq_\alpha(k,GLE)$.
+  \item Calcular los rangos y si $R\geq T \Rightarrow$ las medias son diferentes.
+\end{enumerate}
+
+\subsection{LSD}
+LSD significa 'Least Significance Difference'
+\begin{enumerate}
+  \item Calcular medias de los $k$ tratamientos.
+  \item Ordenarlas de mayor a menor según lo que se busque identificar.
+  \item Calcular $S_{Y_{ij}}=\sqrt{CME(\frac{1}{n_i}+\frac{1}{n_j})}$.
+  \item Buscar el $LSD_{i}=S_{Y_{ij}}t_{\alpha/2,GLE}$
+  \item Calcular los rangos y si $R\geq LSD_{i} \Rightarrow$ las medias son diferentes.
+\end{enumerate}
+
+\subsection{Analítico Gráfico}
+Aquí se van a igual calcular las medias de los $k$ tratamientos, ordenarlas y después se va a caclular unas 'bandas' o intervalos para cada 
+tratamiento, dadas por 
+\[Y_i\pm t_{\alpha/2,GLE} \sqrt{\frac{CME}{n_i}} \] 
+Después se van a graficar estas bandas donde su posición con respecto al eje $X$ está dado por el orden que se les había dado previamente.
+si existe una línea paralela a este eje que intersecte a dos intervalos, significa que las medias de dichos tratamientos 
+son estadísticamente iguales, de ser lo contrario son distintas y entonces podemos concluir que esas medias son diferentes y descartarlas.
+
 
 \chapter{Recursos Adicionales}
 
