@@ -1848,6 +1848,192 @@ si existe una línea paralela a este eje que intersecte a dos intervalos, signif
 son estadísticamente iguales, de ser lo contrario son distintas y entonces podemos concluir que esas medias son diferentes y descartarlas.
 
 
+\chapter{Regresión Lineal}
+Hasta ahora modelamos variables aleatorias con funciones de densidad de probabilidad o funciones de masa de probabilidad dependientes de los 
+parámetros a ser estimados. Describir una variable aleatoria solo con parámetros desconocidos y con covarianzas conocidas (a veces controlables),
+es la base del ANOVA y regresión, construidas en base a la hipótesis de relación lineal. ANOVA analiza específicamente la variación de medias,
+la regresión lineal abarca más de manera poco específica.\\
+En regresión lineal medimos la media la media de una variable aleatoria $Y$ modelada con base a una variable observable $x$ por 
+\[ E(Y)= \alpha + \beta x \]
+En general, la función que da $EY$ como función de $x$ es la función de regresión de población. La maner más apropiada de 
+representarlo es dado 
+\[ Y_i= \alpha + \beta x_i + \epsilon_i \] 
+con $Y_i$ variable aleatoria y $x_i$ variable observable $\alpha$ es la intersección y $\beta$ es la pendiente $y=mx+b$. Además
+revisemos que por TLC los errores se distribuirían como normal estándar dadas las implicaciones revisadas en el capítulo de ANOVA y 
+\cref{teo:TLC}, así que, $E(\epsilon_i)=0$ y si no se diera el caso porque se incumplen las condiciones de TLC, deberíamos también de poder 
+recorrer $\alpha$ para que este sea $E(Y_i|X_i)=\alpha+\beta X_i$.\\
+Una nota muchas veces malinterpretada o ignorada es que la regresión se dice lineal por el coeficiente de los parámetros, no porque siempre 
+sean rectas. Por ejemplo, $E(Y_i|X_i)= \alpha + \beta x_i^2$ y $E(log Y_i | X_i)= \alpha + \beta (\frac{1}{x_i})$, son regresiones lineales.\\
+Parte de lo que se hace es asumir relaciones lineales aunque no haya mucha teoría que la apoye pero es conveniente y esperamos 
+$E(Y_i|X_i)\simeq \alpha + \beta x_i$ sea una aproximación si asumimos que el par $(X_i,Y_i)$ es normal bivariada $\Rightarrow$ la regresión es lineal,
+$E(Y|X)$ es lineal en los parámetros. 
+
+\section{Mínimos Cuadrados}
+Hacemos suposiciones de los parámentos, no todos van a a caer en una misma linea. Pero, el intéres es resumir la información de $n$ 
+puntos ajustando a una línea. Bara esto definimos $S_{xx}$, $S_{xy}$, $S_{yy}$. Estos van a ser valores que van a rimar con conceptos 
+preciamente discutidos en ANOVA pero especialmente vistos en un curso geometría analítica. Para esto primero designamos 
+\[ a = \bar{y} -b\bar{x} \quad b = \frac{S_{xy}}{S_{xx}} \]
+Para cualquier línea $y= c + dx $, la suma de cuadrados residuales se define como 
+\[ RSS = \sum_{i=1}^{n} (y_i-(c+dx_i))^2 \] 
+donde la cantidad dentro de la sumatoria sería la distancia de cada punto $x_i$ a la recta $y_i$ y sumando sus cuadrados. Los cuadrados tienen 
+muchos motivos para ser usados. El más intuitivo es que aplicar a un cuadrado a una diferencia garantiza cantidades no negativas, lo cuál 
+describe precisamente esa distancia, que es algo que tendríamos claro con la métrica apropiada en $\R^2$, pero es importante notar. Otra 
+propiedad algo útil es que cuando las distancias estén en $(0,1)\cup(-1,0)$, al aplicar el cuadrado dará un cociente menor, mientras que en otros
+intervalos, la cantidad sería mayor. Esto implica una penalización a cantidades grandes mientras que compensa a las chicas, cuando se busqué
+resolver el problema de minimización de $RSS$ que es lógico se busque abordar.\\
+Los estimadores de mínimos cuadrados de $\alpha$ y $\beta$ son los valores de $a$ y $b$ que minimizan $RSS$, es decir 
+\[ min_{c,d}\sum_{i=1}^{n}(y_i-(c+dx_i))^2=\sum_{i=1}^{n}(y_i-(a+bx_i))^2 \]
+De aquí tenemos que 
+\[ \sum_{i=1}^{n}(y_i-(c+dx_i))^2=\sum_{i=1}^{n}((y_i-dx_i)-c)^2 \]
+Con un trucazo de propiedades de muestra aleatoria podríamos decir que 
+\[ c=\frac{1}{n}\sum_{i=1}^{n}(y_i-dx_i)=\bar{y}-d\bar{x} \]
+\[ \Rightarrow RSS= \sum_{i=1}^{n}((y_i-dx_i)-(\bar{y}-d\bar{x}))^2 \]
+Aquí debemos hacer un paréntesis breve sobre $S_{xx}$, $S_{xy}$, $S_{yy}$. Estos por la notación es un poco evidente lo que significan, 
+pero en caso de que haya dudas con respecto a esto, la manera en que se decriben es 
+\[S_{xx}=\sum_{i=1}^{n}(x_i-\bar{x})^2 \quad S_{yy}=\sum_{i=1}^{n}(y_i-\bar{y})^2 \] 
+\[ S_{xy}=\sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y}) \]
+Una vez teniendo claro, podemos seguir con el proceso de obtener una manera de estimar esa cantidad $d$ en los $RSS$
+\[ RSS = \sum_{i=1}^{n}((y_i-dx_i)-(\bar{y}-d\bar{x}))^2 \]
+\[ = S_{yy}-2dS_{xy}+ d^2S_{xx} \]
+Expresión que tiene forma semejante a un binomio al cuadrado desarrollado, por lo que con algo de álgebra 
+y cálculo podemos terminar por obtener que 
+\[ d = \frac{S_{xy}}{S_{xx}} \]
+Como $d^2>0 \quad \Rightarrow d$ es mínimo por teorema de cálculo. Esto nos daría entonces la capacidad de utilizar la distancia horizontal 
+la cual resulta en ocasiones en una recta distinta ni siquiera perteneciente a la misma familia de rectas que la predicha. 
+Si se plantea $x$ como predictor y $y$ como respuesta, la distancia vertical tiene sentido, de cualquier otra fallaría. \\
+Mínimos Cuadrados es entonces un método de ajuste rectas, una solución analítica, no un método estadístico. Veamos como se plantea 
+el problema de mínimos cuadrados desde la perspectiva de un problema estadístico. \\
+Asumamos que $x_1,...,x_n$ son valores fijos conocidos (se fijan en el laboratorio o en la manera de colectar muestra), 
+$y_1,...,y_n$ son valores observados de las variables aleatorias no correlacionadas $y_1,...,y_n$, entonces asumimos una 
+relación lineal entre conocidos y observados lo que representamos como 
+\[ E(y_i)=\alpha + \beta x_i \quad i=1,...,n \]
+donde $VarY_i=\sigma^2$, es decir, se debe cumplir homoestacidad de manera en que no asumimos nunca la distribución 
+de $y_1,...,y_n$. De manera más apropiada para tener una mayor explicación y detalle, podemos construir esta relación con el modelo 
+\[ y_i= \alpha + \beta x_i + \epsilon_i \quad i= 1,...,n \]
+Donde recordemos $\epsilon_1,...,\epsilon_n$ son variables aleatorias iid ~$N(0,\sigma^2)$. Mismas hipótesis de errorers aleatorios.\\
+Los estimadores lineales son aquellos que $\sum_{i=1}^{n}d_iY_i=\beta$ con $d_1,...,d_n$ constantes conocidas fijas. Un 
+estimador lineal de la pendiente $\beta$ es 
+\[ E(\sum_{i=1}^{n}d_iY_i)=\beta \]
+\[ \Rightarrow \sum_{i=1}^{n}d_iE(Y_i)=\sum_{i=1}^{n}d_i(\alpha + \beta x_i) \]
+\[ \sum_{i=1}^{n}d_i\alpha + \sum_{i=1}^{n}d_i\beta x_i \] 
+\[ \therefore \sum_{i=1}^{n}d_i=0 \quad \sum_{i=1}^{n}d_ix_i=1\]
+De estos resultados al final son lo que permiten los estimadores para los parámetros de la regresión, se obtienen parámetros estimados 
+en base al método analítico de mínimos cuadrados. A estos se les llama popularmente 'blue', los cuáles van cambiando según el tipo modelo,
+pero con el modelo que vamos planteando serían los ya conocidos 'blue' o best unbiased linear estimator. 
+\[ \hat{\beta}=\sum_{i=1}^{n}\frac{(x_i-\bar{x})}{s_{xx}}y_i=\frac{S_{xy}}{S_{xx}} \]
+\[ Var(\hat{\beta})=\sigma^2\sum_{i=1}^{n}d_i^2=\frac{\sigma^2}{S_{xx}}=\frac{\sigma^2}{\sum_{i=1}^{n}(x_i-\bar{x})^2} \]
+Como $x_1,...,x_n$ son valores fijados, se pueden elegir para hacer $S_{xx}$ bastante grande y minimizar la varianza 
+'Diseñando el experimento'. Si tienes que elegir valores de $x$ en $[a,b] \Rightarrow$ si $n$ es por $x_1=x_2=...=x_{\frac{n}{2}}=a$ 
+y $x_{\frac{n}{2}+1}=...=x_n=b$, esto terminaría creando una varianza básicamente 0, en general, la idea de tomar solo los valores extremos 
+terminaría por contruir una regresión con poca cabida de variación con respecto a la pendiente, pero esto no es realista y no 
+tiene sentido práctico, lo que sí es aplicable es intentar hacer una 'cintura de avispa' que reduzca precisamente esta varianza a partir de 
+seleccionar poca muestra de los valores entre los extremos y muchísima muestra en los extremos. \\
+De esto que se ha hecho no podemos concluir nada de distribuciones más que los errores aleatorios, porque en realidad no se hizo ni 
+tocó nada sobre la naturaleza probabílistica, en realidad no estimamos intervalos, aunque se haya mencionado y orientado a esto, formalmente 
+lo que se ha estado proponiendo como estimador son estimadores puntuales y aunque la mención para reducir el intervalo para la pendiente, 
+en el caso de los estimadores puntuales sirve para minimizar la estimación propiamente. Así que para poder trabajar con intervalos, que 
+como ya se había mencionado, es la manera más adecuada. 
+
+\section{Modelo Condicional Normal}
+Tomemos $n$ pares $(x_1,y_1),...,(x_n,y_n)$ con valores $x_1,...,x_n$ fijos constantes como predictores de $y_1,...,y_n$ valores 
+respuesta observados de $Y_1,...,Y_n$ variables aleatorias independiente $Y_i$~$(\alpha + \beta x_i, \sigma^2)$ $i=1,...,n$. Que todas tengan 
+un $sigma^2$ fijo es lo que garantiza una homoestacidad en la variable que se busca predecir, un supuesto que muchas veces se ignora en 
+en regresiones lineales. Además de esto el modelo $Y_i=\alpha + \beta x_i + \epsilon_i $ que ya se había revisado, sigue siendo el mismo,
+así como el resto de hipótesis que se habían revisado. \\
+La función de densidad de probabilidad de $Y_1,...,Y_n$ será entonces el producto de las fdp marginales de cada una dado que cada $Y_i$ es
+independiente entre si, lo cual es algo explicado en el tema de distribuciones marginales en teoría de probabilidad. Un producto de normales 
+independientes de la forma previamente descrita resulta en la expresión 
+\[ f(Y | \alpha, \beta, \sigma^2)= \frac{1}{(2\pi)^{\frac{n}{2}}\sigma^2}e^{\frac{-(\sum_{i=1}^{n}(y_i-\alpha - \beta x_i)^2)}{2\sigma^2}} \]
+Existe el problema que no siempre se puedan fijar o manipular valores predictores $x_i$ como en esta propuesta. Para solucionar esto se 
+requieren modelos bi-variados, por lo que tomamos pares $(x_i,y_i)$ observados de vectores bivariadamente aleatorios 
+$(X_1,Y_1), ..., (X_n,Y_n)$ donde cada vector es independiente y se asume que $(X_i,Y_i)$ es bivariada normal. Entonces tenemos 
+\[ (X_i,Y_i)=(\mu_x,\mu_y, \sigma_x^2, \sigma_y^2, \rho) \]
+Se sigue buscando predecir $Y$ dada una observación de $X$, eso no va a cambiar en regresión lineal. Lo que cambia aquí es que 
+de manera particular buscamos predecir la distribución de $Y$ dado una observación $x$ de $X$ es normal, sustituyendo en el modelo 
+que se ha estado revisando, tendríamos entonces la expresión
+\[ E(Y | x) = \mu_y + \rho \frac{\sigma_y}{\sigma_x}(x-\mu_x) = [\mu_y -\rho \frac{\sigma_y}{\sigma_x}\mu_x]+[\rho \frac{\sigma_y}{\sigma_x}]x \]
+En los otros modelos, la varianza de $Y$ dependía de $X$ pero aquí no es el caso, así que para estimarla utilizamos la expresión 
+\[ Var(Y | X) = \sigma_y^2(1-\rho)^2 \]
+Entonces el ánalisis de la regresión se realiza usando la distribución condicional de $(Y_1,...,Y_n)$ dado $X_1=x_1,...,X_n=x_n$, realmente 
+no se trabaja directamente con la bivariada más que para el planteamiento y la manera de diseñar la forma de abordar el problema. A su vez, se usa 
+el método de máxima verosímilitud y a veces $log L(\alpha, \beta, \sigma^2 | X,Y)$ para estimar los parámetros de la regresión, de esta forma 
+se comprueba que el método de mínimos cuadrados sigue funcionando para estimar $\alpha$ y $\beta$ en la regresión.
+
+Es de estos resultados de la máxima verosímilitud que se obtiene 
+\begin{teorema}
+  Bajo las condiciones de regresión normal, las distribuciones de los estimadores de $\hat{\alpha}, \hat{\beta}$ y $S^2$ son 
+  \[ \hat{\alpha}\~N(\alpha, \frac{\sigma^2}{nS_{xx}}\sum_{i=1}^{n}X_i^2) \]
+  \[ \hat{\beta}\~N(\beta,\frac{\sigma^2}{S_{xx}}) \]
+  Donde $Cov(\hat{\alpha},\hat{\beta})=\frac{-\sigma^2\bar{x}}{S_{xx}}$
+  \[ \frac{(n-2)S^2}{\sigma^2}\sim \chi_{n-2}^2 \] 
+  Notando que $(\hat{\alpha}, \hat{\beta})$ y $S^2$ son independientes
+\end{teorema}
+
+\begin{observacion}
+  Es de importancia notar cómo se construyen estas estimaciones y qué tienen formas similares a las distribuciones especiales.
+  Otras distribuciones importantes de notar para las pruebas de hipótesis son los estadísticos de prueba 
+  \[ \frac{\hat{\alpha}-\alpha}{S\sqrt{\sum_{i=1}^{n}\frac{x_i^2}{nS_{xx}}}}\sim t_{n-2} \]
+  \[ \frac{\hat{\beta}-\beta}{S/\sqrt{S_{xx}}}\sim t_{n-2} \]
+\end{observacion}
+
+\section{Hipótesis Regresión}
+Todo lo anterior tiene como objetivo el realizar una prueba de hipótesis para las regresiones. Las regresiones tienen usualmente el objetivo de 
+revisar una correlación entre las variables o ver la tendencia de la queremos revisar, en cuyo caso, es vital el coeficiente al que nos 
+hemos estado refiriendo como $\beta$. Las siguientes hipótesis es para determinar si existe una relación lineal entre el predictor y la 
+variable respuesta, por ello la siguiente es la hipótesis más común. 
+\begin{itemize}
+  \item $H_0:\beta = 0$
+  \item $H_1:\beta \not = 0$ 
+\end{itemize}
+Donde rechazamos $H_0$ a nivel $\alpha$ si 
+\[ |\frac{\hat{\beta}-\beta}{\frac{S}{\sqrt{S_{xx}}}}| > t_{n-2,\alpha/2} \]
+o también rechazamos sí 
+\[ \frac{\hat{\beta}^2}{S^2/S_{xx}} > F_{1,n-2,\alpha} \]
+De manera que 
+\[ \frac{\hat{\beta}^2}{S^2/S_{xx}} = \frac{S_{xy}^2/S_{xx}}{RSS/n-2}\]
+Está última expresión es muy similar a lo que se trabaja en un ANOVA, pues podríamos verla como la suma de cuadrados de la regresión, 
+sobre la suma de cuadrados residuales, sobre los grados de libertad de la regresión. De hecho, esto se medio 'susituye' donde haríamos 
+una prueba ANOVA, para construir la tabla:
+
+\begin{table}[H]
+  \centering
+  \caption{Tabla de ANOVA DBA.}
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    Fuentes de Variación & S.C. & Grados de Libertad & C.M. & E.P. \\
+    \midrule
+    Pendiente $\beta$ & $\frac{S_{xy}^2}{S_{xx}}$ & 1 &  $\frac{S_{xy}^2}{S_{xx}}$ & $\frac{CM\beta}{CME}$ \\
+    Errores & $RSS$ & $n-2$ & $\frac{RSS}{n-2}$ & - & - \\ 
+    Total & $\sum(Y_i-\bar{Y})^2$ & $n-1$ & - & - & - \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+La famosa $r^2$ entendida como el coeficiente de determinación, se define como 
+\[ r^2 = \frac{\sum(\hat{Y_i}-\bar{Y})^2}{\sum(Y_i-\bar{Y})^2}=\frac{S_{xy}^2}{S_{xx}S_{yy}} \]
+Es una medida de la proporción de la variación en $Y_1,...,Y_n$ dada la línea ajustada. 
+Puede entenderse como un tipo de correlación entre los pares $(y_1,x_1),...(y_n,x_n)$ de los 
+también $n$ pares $(y_1,\hat{y_1}),...,(y_n,\hat{y_n})$. \\
+Normalmente a todo le hemos llamado formalmente 'estimación' pero hemos gradualmente a usar el término 
+'predicción' en esta sección de regresión, esto es porque cada término tiene una definición apropiada, 
+la de predicción será especialmente ilustrativa al momento de definir intervalos de estimación. Pero primero 
+revisemos dos estimaciones de intervalos comúnes antes de discutir formalmente las predicciones. 
+\[ \hat{\beta}-t_{n-2,\alpha/2}\frac{S}{\sqrt{S_{xx}}}<\beta<\hat{\beta}+t_{n-2,\alpha/2}\frac{S}{\sqrt{S_{xx}}} \]
+Es un intervalo de confianza $100(1-\alpha)\%$ para $\beta$ que en escencia es lo que hace la prueba de hipótesis ya discutida.
+En caso de que también sea de interés la intersección de la recta de regresión, entonces habría que estimar también $\alpha$ y para eso 
+se contruye el intervalo 
+\[ \alpha + \beta x_0 \leq \hat{\alpha}+\hat{\beta}x_0 \pm t_{n-2,\alpha/2}S\sqrt{\frac{1}{n}+\frac{(x_0-\bar{x})^2}{S_{xx}}} \]
+Notemos que el rango del intervalo de confianza depende de $x_0$ si $x_0\rightarrow \bar{x}$, entonces el largo del intervalo 
+depende depende del punto que seleccionemos, así que a veces se ajustan los valores de $x_1,...,x_n$ para que $x_0$ se acerque 
+a $\bar{x}$. Muchas veces con la 'cintura de avispa' que ya se había mencionado. 
+\begin{definicion}{\termino{Predicción}}
+  Un intervalo de $100(1-\alpha)\%$ confianza de una variable no observada aleatoria $Y$ basada en los datos 
+  observados $X$ es una variable aleatoria $[L(X), U(X)]$ con la propiedad que 
+  \[ P_\theta(L(X)\leq Y \leq U(X))\geq 1- \alpha \quad \forall \theta \]  
+\end{definicion}
+El matiz en buscar predecir un valor en base a otro observado, es lo que separa una predicción de un intervalo de confianza 
+para la estimación y trabajo con otras pruebas. \\
+
 \chapter{Recursos Adicionales}
 
 \section{Examen propédeutico}
