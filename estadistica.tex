@@ -424,7 +424,7 @@ $P(A \cap B)=P(B)P(A)$
 \end{proof}
 
 \begin{definicion}[Mutuamente independiente]
-  Se dice que un evento es mutuamente independeinte cuando se cumple que 
+  Se dice que un evento es mutuamente independiente cuando se cumple que 
   \[ P(\bigcap^k_{j=1}A_{ij})=\prod^{k}_{j=1}A_{ij} \]
 \end{definicion}
 
@@ -868,7 +868,7 @@ si se modifica ligeramente una $\chi^2$, está se vuelve una gamma. Por ejemplo,
 Esto último se puede revisar utilizando el método de momentos, donde también se averigua que está distribución tiene media $n$ y varianza 
 $2n$ donde $n$ son los gradso de libertad, por eso posee una especie de linealidad de los grados al sumar variables aleatorias ji-cuadrada, 
 el otro fue un resultado tampoco muy discutido previamente pero si se tiene $X$~$\chi_n^2$ y $Y$~$\chi_m^2$ $\Rightarrow X+Y$~$\chi_{m+n}^2$,
-claro cuando $X$ y $Y$ son variables aleatorias independeintes\\
+claro cuando $X$ y $Y$ son variables aleatorias independientes\\
 A está última propiedad se le llama 'aditividad' y se dice que $\chi^2$ es aditiva. Está propiedad permite integrar observaciones independientes 
 para poder ser probadas conjuntamente. Con esto ya se entiende algo sobre cómo la distribución está ligada a pruebas de asociación de variables,
 independencia, etc. La manera en que se sustentan es que las desviaciones entre observados y esperados que deberían hallarse en las 
@@ -1866,7 +1866,18 @@ Una nota muchas veces malinterpretada o ignorada es que la regresión se dice li
 sean rectas. Por ejemplo, $E(Y_i|X_i)= \alpha + \beta x_i^2$ y $E(log Y_i | X_i)= \alpha + \beta (\frac{1}{x_i})$, son regresiones lineales.\\
 Parte de lo que se hace es asumir relaciones lineales aunque no haya mucha teoría que la apoye pero es conveniente y esperamos 
 $E(Y_i|X_i)\simeq \alpha + \beta x_i$ sea una aproximación si asumimos que el par $(X_i,Y_i)$ es normal bivariada $\Rightarrow$ la regresión es lineal,
-$E(Y|X)$ es lineal en los parámetros. 
+$E(Y|X)$ es lineal en los parámetros. \\
+Para simplificar un poco las cosas, la regresión lineal es un modelo estadístico lineal que relaciona una respuesta aleatoria $Y$ con 
+un conjunto de variables independientes $X_1,X_2,...,X_k$ de la forma 
+\[ Y= \alpha + \beta_1X_1 + \beta_2X_2 + ... + \beta_kX_k + \epsilon \]
+donde $\alpha, \beta_1, \beta_2, ... \beta_k$ son parámetros desconocidos, $\epsilon$ una variable aleatoria (error) con $E(\epsilon)=0$, y las variables
+$X_1,X_2,...,X_k$ toman valores conocidos al ser lo que se observará para predecir. 
+
+\begin{observacion}
+  La regresión es algo donde muchos problemas pueden llegar a ser resueltos con modelos determínisticos ya existentes, por lo que 
+  si conseguimos un modelo determínistico apropiado, se puede implementar correctamente para resolver el problema o responder a una pregunta. 
+  En caso de no hacerlo, buscamos entonces un modelo probabílistico con el cual resolver el problema de regresión. 
+\end{observacion}
 
 \section{Mínimos Cuadrados}
 Hacemos suposiciones de los parámentos, no todos van a a caer en una misma linea. Pero, el intéres es resumir la información de $n$ 
@@ -1962,8 +1973,8 @@ se comprueba que el método de mínimos cuadrados sigue funcionando para estimar
 Es de estos resultados de la máxima verosímilitud que se obtiene 
 \begin{teorema}
   Bajo las condiciones de regresión normal, las distribuciones de los estimadores de $\hat{\alpha}, \hat{\beta}$ y $S^2$ son 
-  \[ \hat{\alpha}\~N(\alpha, \frac{\sigma^2}{nS_{xx}}\sum_{i=1}^{n}X_i^2) \]
-  \[ \hat{\beta}\~N(\beta,\frac{\sigma^2}{S_{xx}}) \]
+  \[ \hat{\alpha}\sim N(\alpha, \frac{\sigma^2}{nS_{xx}}\sum_{i=1}^{n}X_i^2) \]
+  \[ \hat{\beta}\sim N(\beta,\frac{\sigma^2}{S_{xx}}) \]
   Donde $Cov(\hat{\alpha},\hat{\beta})=\frac{-\sigma^2\bar{x}}{S_{xx}}$
   \[ \frac{(n-2)S^2}{\sigma^2}\sim \chi_{n-2}^2 \] 
   Notando que $(\hat{\alpha}, \hat{\beta})$ y $S^2$ son independientes
@@ -2033,6 +2044,181 @@ a $\bar{x}$. Muchas veces con la 'cintura de avispa' que ya se había mencionado
 \end{definicion}
 El matiz en buscar predecir un valor en base a otro observado, es lo que separa una predicción de un intervalo de confianza 
 para la estimación y trabajo con otras pruebas. \\
+
+\section{Ejemplos}
+
+\begin{ejemplo}
+  Dados los siguientes valores, hallar la recta de regresión lineal.
+  \begin{table}[H]
+  \centering
+  \begin{tabular}{@{}l >{\centering\arraybackslash}p{2.2cm}
+                    >{\centering\arraybackslash}p{2.2cm}
+                    >{\centering\arraybackslash}p{2.2cm}@{}}
+    \toprule
+    $X$ & $Y$ \\
+    \midrule
+    -2 & 0 \\
+    -1 & 0 \\
+    0 & 1 \\
+    1 & 1 \\
+    2 & 3 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+Lo primero es obtener $\hat{\beta}=\frac{S_{xy}}{S_{xx}}$, para después obtener $\alpha$ 
+que sería $\hat{\alpha}=\bar{y}-\hat{\beta}\bar{x}$, la interesección es en $y$ dado $x=0$.
+Además de esto hay que calular el estimador para el coeficiente de correlación $\rho$ que es 
+$r= \frac{S_{xy}}{\sqrt{S_{xx}S_{yy}}}=\hat{\beta}\sqrt{\frac{S_{xx}}{S_{yy}}}$.\\
+Lo apropiado sería terminar de leer el resto de la sección para volver a este problema y plantearlo 
+desde la apropiada prueba de hipótesis.
+\end{ejemplo}
+
+\begin{ejemplo}{Regresión curvílinea}
+  Aquí ya no se puede usar las ecuaciones dadas despejando y resolviendo de manera directa.
+  Debe resolverse por sistema de ecuaciones. Buscamos 
+  \[ min SCE = \sum (y_i(\alpha + \alpha_1x_i + \beta_2 x_i^2))^2 \]
+  Que es una expresión obtenida de despejar $y_i=\alpha + \alpha_1x_i + \beta_2 x_i^2$. Para resolver 
+  o tener un sistema de ecuaciones apropiados para hallar el mínimo, calculamos las derivadas parciales 
+  respecto a cada parámetro. 
+  \[ n\alpha + \beta_1 \sum x + \beta_2 x^2=\sum y \]
+  \[ \alpha \sum x + \beta_1 \sum x^2 + \beta_2 \sum x^3 = \sum xy \] 
+  \[ \alpha \sum x^2 + \beta_1 \sum x^3 + \beta_2\sum x^4= \sum x^2y \]
+  Ahora, si tuvieramos 
+  \begin{table}[H]
+  \centering
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    $x$ & $y$ & $x^2$ & $x^3$ & $x^4$ & $xy$ & $x^2y$ \\
+    \midrule
+    1 & 2 & 1 & 1 & 1 & 2 & 2 \\
+    2 & 5 & 4 & 8 & 16 & 10 & 20 \\ 
+    3 & 5 & 9 & 27 & 81 & 15 & 45 \\
+    4 & 3 & 16 & 64 & 256 & 12 & 48\\
+    \bottomrule
+    10 & 15 & 30 & 100 & 354 & 39 & 115 \\
+  \end{tabular}
+\end{table}
+
+De esto podemos contruir el siguiente sistema de ecuaciones 
+\[ 4\alpha + 10 \beta_1 + 30 \beta_2 = 15 \]
+\[ 10\alpha + 30 \beta_1 + 100 \beta_2 = 39 \]
+\[ 30\alpha + 100 \beta_1 + 354 \beta_2 = 115 \]
+Al resolver este sistema de ecuaciones, se obtendría la curva que corresponde a los valores de la regresión. 
+\end{ejemplo}
+
+\begin{ejemplo}{Linealización}
+  Llegan a haber casos que los valores que buscamos predecir tienen una cierta forma o tipo de crecimiento 
+  específico. En matemáticas computacionales se analiza mucho el tipo de crecimiento de las funciones y algoritmos, 
+  esta clase conocimiento y práctica se replica en regresiones porque justo los datos tienen un cierto compartamiento, 
+  un caso común es que crezcan de manera exponencial y esto pareciese que no es intuitivo de resolver con lo visto, pero 
+  de hecho es bastamte inuitivo recordando ecuaciones logarítimicas. Para este ejemplo tomemos como el modelo de la regresión a 
+  \[ y= \alpha e^{\beta x} \] 
+  Entonces apliquemos $ln$
+  \[ ln(y)=ln(\alpha e^{\beta x}) \]
+  \[ = ln(\alpha) + ln (e^{\beta x })\]
+  \[ = ln ( \alpha) + \beta x \] 
+  si consideramos $y'=ln(y)$ y $\alpha ' = ln(\alpha)$, así que ahora podríamos trabajar con el modelo 
+  \[ y' = \alpha ' + \beta x \] 
+  $ e^{y'}=y $ y $e^{\alpha '}=\alpha$ habrán que usarse bien cuando se obtienen los valores a través 
+  de los procedimientos que ya revisamos. 
+\end{ejemplo}
+
+\begin{observacion}
+  Si se mezcla exponencial con polinomial, se requiere ya de análisis y  entrarían ta entonces los mínimos cuadrados no lineales.
+  Algo de la forma \[ y = \alpha + \beta_1x + \beta_2x^2 + \beta_3 e^x \]
+\end{observacion}
+
+\begin{ejemplo}{Regresión Lineal Múltiple}
+  Cuando tomamos dos variables independientes ($X_1$ y $X_2$) es 
+  \[ y = \alpha + \beta_1 x_1 + \beta_2 x_2 \]
+  La fórmula matricial para obtener los estimadores óptimos $\beta$ por mínimo cuadrados 
+  \[ \beta = (X^TX)^{-1}X^TY \]
+  se añade una columna de 1 oara formar la matriz $X$ a los vectores $X_1$ y $X_2$
+  
+  \begin{table}[H]
+  \centering
+  \begin{tabular}{@{}l >{\centering\arraybackslash}p{2.2cm}
+                    >{\centering\arraybackslash}p{2.2cm}
+                    >{\centering\arraybackslash}p{2.2cm}@{}}
+    \toprule
+    $y$ & $x_1$ & $x_2$ \\
+    \midrule
+    140 & 6 & 2 \\
+    190 & 8 & 3 \\
+    210 & 10 & 3 \\
+    250 & 12 & 4 \\
+    \bottomrule
+  \end{tabular}
+  \end{table}
+  
+  $X = \begin{matrix}
+    1 & 6 & 2 \\
+    1 & 8 & 3\\
+    1 & 10 & 3 \\
+    1 & 12 & 4 \\
+  \end{matrix}$
+
+  $ Y = \begin{matrix}
+    140 \\
+    190 \\
+    210 \\
+    250 \\
+  \end{matrix}$
+
+  De aquí se sustituye en la expresión y en general 
+  hasta tener el vector de estimadores $\beta$.
+\end{ejemplo}
+
+\chapter{Pruebas Adicionales}
+
+\section{Bondad de Ajuste}
+Las pruebas de Bondad de Ajuste on aquellas que sirven para revisar si ciertos datos se acoplan a una cierta distribución de 
+probabilidad, esto con el fin de revisar supuestos para pruebas estadísticas competentes al objetivo principal. 
+Tiene tres variantes muy frecuentes: $\chi^2$ para categorías, Kolmogrov-Smirnov para cuantitativas, Shapiro-Wilk para revisar normalidad 
+en muestras pequeñas. En realidad hay un montón más de tipos y muchos son también muy útiles y frecuentes pero estos son notoriamente 
+los más comúnes.
+\subsection{$\chi^2$}
+Los siguientes son las cosas a considerar en el orden de trabajo. Primero tenemos las hipótesis 
+\begin{itemize}
+  \item $H_0$: $x\sim f(x)$
+  \item $H_1$: $x\not \sim f(x)$
+\end{itemize}
+Después habría que calcular el estadístico de la prueba 
+\[ \chi ^2 = \sum_{i=1}^{n}\frac{(o_i-e_i)^2}{e_i} \]
+donde $o_i$ es el $i$-ésimo valor observado, $e_i$ el correspondiente valor esperado. 
+La manera en que se cálcula es comunmente a través de la tabla
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    $X$ & $o_i$ & $P_i$ & $e_i=P_io_i$ \\
+    \midrule
+    $x_1$ & $o_1$ & $P(X=x_1)$ & $e_1$ \\
+    $...$ & $...$ & $...$ & $...$ \\ 
+    $x_n$ & $o_n$ & $P(X=x_n)$ & $e_n$ \\
+    \bottomrule
+    Total & $\sum_{i=1}^{n} o_i$ & 1 & $n$ \\
+  \end{tabular}
+\end{table}
+
+Donde debe cumplirse el supuesto de que $e_i\geq 5$, que fue discutido en la sección ji-cuadrada 
+de tópicos añadidos. En caso de no cumplirse, habría que agrupar filas, lo que implicaría agrupar categorías.
+Si es que no queda claro, cada valor $x$ es una categoría, $o$ es la frecuencia de los valores de esa categoría, 
+la cantidad de observaciones, la columna $P$ es la probabilidad de obtener los valores de la categoría $x$ y el 
+esperado ya se vió que es el producto de la probabilidad teórica de que suceda el evento de la categoría por la 
+cantidad observada.\\
+Por último habría que definir la región de rechazo de la prueba la cual está dada por 
+la $\chi^2$ teórica que deberíamos obtener y qué tanto le sobrepasa la que nosotros calculamos. Que es la región que se ha usado 
+en la mayoría de pruebas, el valor de $p$ medido como la probabilidad de que suceda esto.
+\[ \chi_{calculada}^2 \geq \chi_{(k-r-1,1-\alpha)} \]
+donde $k$ es el número de filas y $r$ el número de parámetros desconocidos calculados. Esto es si se requirió estimar algo antes como 
+la frecuencia observada de algún grupo o alguna cosa. 
+
+\subsection{Kolmogrov-Smirnov}
+Esta es una prueba no paramétrica y trabaja con la probabilidad acumulada en lugar de la densidad como en el ejemplo anterior. 
+Esta ocupa una tabla específica. Un patrón en las pruebas estadísticas es el tener que caclular tablas y valores previamente calculados,
+esto llega a ser molesto, la verdad, es de las fortunas que traen consigo los programas estadísticos. 
 
 \chapter{Recursos Adicionales}
 
@@ -2160,6 +2346,17 @@ $\therefore 26+3Sen(\frac{\pi}{6}t-\frac{\pi}{3})$
   si $p(t)=100+20Cos(160\pi t)$. Si $t$ es un minuto $p(1)=100+20C-\cos(160\pi)$, pero $cos(n\pi)=0 \forall n \in \N$.
   Así que $p(1)=100$\\
   $\therefore$ la ec. predice 100 pulsasiones por minuto.
+
+\section{Temas que podrían añadirse}
+\begin{itemize}
+  \item Hay que revisar todo y añadir ejemplos o completarlos con más detalle
+  \item Ampliar y revisar regresión
+  \item Diferencia de conjuntos 
+  \item Clases de equivalencia es muy útil al momento de hablar de particiones y otros temas como "el mejor de" un cierto conjunto 
+  \item Un glosario de símbolos les sería útil, pero es mucha chamba
+  \item Podrían explicarse los conceptos básicos de cálculo y álgebra lineal necesarios en una sección particular
+  \item Tal vez detallar donde difiere la teoría de probabilidad de la estadística
+\end{itemize}
 %% ============================================================
 %%  ÍNDICE ANALÍTICO
 %% ============================================================
