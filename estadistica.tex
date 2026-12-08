@@ -862,12 +862,12 @@ fuese más apropiado.
 En 1838 se 'descubrió' la distribución multinomial, que es un caso particular de la $\chi^2$. La importancia de la distribución particular 
 ji-cuadrada yace en su rol en los test de hipótesis con frecuencias y conteos en tablas de contingenencia. En particular se utiliza en 
 pruebas de independencia, bondad de ajusta, intervalos de confianza para confianza muestral. \\
-Por \cref{teo:jisq} sabemos que si $Z$~$N(0,1) \Rightarrow Z^2$~$X_1^2$. En general, revisitar esa sección de teoremas vale la pena. 
+Por \cref{teo:jisq} sabemos que si $Z \sim N(0,1) \Rightarrow Z^2 \sim X_1^2$. En general, revisitar esa sección de teoremas vale la pena. 
 Un resultado que no se discutió fue que las $\chi^2$ son en realidad un caso particular de la distribución gamma, al grado de que 
-si se modifica ligeramente una $\chi^2$, está se vuelve una gamma. Por ejemplo, si $X$~$\chi^2$ $\Rightarrow cX$~$\Gamma(\frac{n}{2},2c)$.
+si se modifica ligeramente una $\chi^2$, está se vuelve una gamma. Por ejemplo, si $X \sim \chi^2$ $\Rightarrow cX \sim \Gamma(\frac{n}{2},2c)$.
 Esto último se puede revisar utilizando el método de momentos, donde también se averigua que está distribución tiene media $n$ y varianza 
 $2n$ donde $n$ son los gradso de libertad, por eso posee una especie de linealidad de los grados al sumar variables aleatorias ji-cuadrada, 
-el otro fue un resultado tampoco muy discutido previamente pero si se tiene $X$~$\chi_n^2$ y $Y$~$\chi_m^2$ $\Rightarrow X+Y$~$\chi_{m+n}^2$,
+el otro fue un resultado tampoco muy discutido previamente pero si se tiene $X \sim \chi_n^2$ y $Y \sim \chi_m^2$ $\Rightarrow X+Y \sim \chi_{m+n}^2$,
 claro cuando $X$ y $Y$ son variables aleatorias independientes\\
 A está última propiedad se le llama 'aditividad' y se dice que $\chi^2$ es aditiva. Está propiedad permite integrar observaciones independientes 
 para poder ser probadas conjuntamente. Con esto ya se entiende algo sobre cómo la distribución está ligada a pruebas de asociación de variables,
@@ -959,6 +959,7 @@ Cuando podemos ordenar los datos como
   \end{tabular}
 \end{table}
 se dice que tenemos una $\chi^2$ $2\times 2$ que normalmente se le conoce como test exacto de Fisher.
+
 \chapter{Estimación}
 
 \section{Valor Esperado}
@@ -1061,7 +1062,7 @@ entonces $X=E(X)$ con probabilidad 1 y por tanto la varianza es 0.
 
 \begin{ejemplo}
   Revisemos cómo se utiliza el método de momentos para hallar los estimadores de los primeros dos momentos (media y varianza) 
-  en una distribución normal. Así que tomemos $X_1,...,X_n~N(\mu,\sigma^{2})$\\
+  en una distribución normal. Así que tomemos $X_1,...,X_n\sim N(\mu,\sigma^{2})$\\
   para ello plantemos las ecuaciones 
   \[m_1=\frac{1}{n}\sum X_i \quad \mu_1'=\mu\]
   \[m_2=\frac{1}{n}\sum X_i^2 \quad \mu_2'=\mu^2+\sigma^2\]
@@ -1124,7 +1125,7 @@ dentro de varios métodos.
 \begin{ejemplo}
   De las aproximaciones más sencillas es de la Poisson con Binomial.\\
   Recordemos que $P(X=x)=\frac{e^{-\lambda}\lambda^x}{x!}$ para $x=0,1,2,...$\\
-  Consideremos además $X~Bin(n,p)$ y $Y~Pois(\lambda)$ con $\lambda=np$. Revisemos entonces que 
+  Consideremos además $X \sim Bin(n,p)$ y $Y \sim Pois(\lambda)$ con $\lambda=np$. Revisemos entonces que 
   $P(X=x)\approx P(Y=y)$. Esto es porque dados $M_X(t)=[pe^t+(1-p)]^n$ y $M_Y(t)=e^{\lambda(e^t-1)}$ funciones generatrices 
   de las respectivas distribuciones\\
   si tomamos $p=\frac{\lambda}{n}\Rightarrow \quad M_X(t)\rightarrow M_Y(t)$. Habiendo llevando análisis es intuitivo de notar pero
@@ -1467,7 +1468,7 @@ tal que $\{\theta : Q(x, \theta) \in A\}$ es un conjunto estimado de $\theta$. N
   Tomemos $X_1,...,X_n$ variables aleatorias iid $N(\mu, \sigma^2)$, entonces podemos determinar que $\frac{\bar{X}-\mu}{\sigma/\sqrt{n}}$
   es un pivote para estimar la media siempre que conozcamos $\sigma^2$.\\
   Consideremos $a$ una constante cualquiera y recordemos los teoremas \cref{teo:tstd} sobre la distribución t-stundent. Así que con $\sigma^2$
-  conocida tenemos garantía de que $\frac{\bar{X}-\mu}{\sigma/\sqrt{n}}$~$N(\mu, \sigma^2)$, por lo que 
+  conocida tenemos garantía de que $\frac{\bar{X}-\mu}{\sigma/\sqrt{n}} \sim N(\mu, \sigma^2)$, por lo que 
   \[P(-a\leq \frac{\bar{X}-\mu}{\sigma/\sqrt{n}} \leq a) = P(-a \leq Z \leq a)\] 
   De manera más concreta, es la probabilidad de que 
   \[\mu \in \conj{\bar{X}-\frac{a\sigma}{\sqrt{n}} \leq \mu \leq \bar{X}+\frac{a\sigma}{\sqrt{n}}}\]
@@ -1476,7 +1477,7 @@ tal que $\{\theta : Q(x, \theta) \in A\}$ es un conjunto estimado de $\theta$. N
   $Z_{\alpha/2}$, el medio se usa porque se están revisando extremeos inferiores y superior con lo que hicimos y tiene que ver con el 
   teorema anteriormente mencionado, por lo que tendríamos un intervalo de nivel confianza $1-\alpha$
 \end{ejemplo}
-En caso de que $\sigma^2$ no sea conocida haríamos lo mismo pero sabiendo que $\frac{\bar{X}-\mu}{\sigma/\sqrt{n}}$~$t_{n-1}$, que 
+En caso de que $\sigma^2$ no sea conocida haríamos lo mismo pero sabiendo que $\frac{\bar{X}-\mu}{\sigma/\sqrt{n}}\sim t_{n-1}$, que 
 es un pivote porque la distribución t solo depende de los grados de libertad y no de $\mu$ y $\sigma^2$. Esto también 
 va a estar dado por los tamaños de muestra y otras cuestionas, pero ya con este método del pivote se aclara de dónde provienen las pruebas 
 de diferencia de medias y de manera similar se van a construir todas las estimaciones, entender esto sirve para entender todas las estimaciones.
@@ -1492,7 +1493,7 @@ En general hay tres tipos principales de estimaciones y todas tienen una manera 
 \begin{observacion}
   Hay un problema con los intervalos de confianza y es cuando se hace una estimación con un estimación y no se hace una corrección. 
   Digamos que estimamos una media con IC del 95\% y después hacemos otra estimación usando esa media con otro 95\%. El problema yace en que 
-  ese último 95\% depende del anterior, se va a acumulando un error y tendríamos IC de $(95\%)(95\%)$~90\%. 
+  ese último 95\% depende del anterior, se va a acumulando un error y tendríamos IC de $(95\%)(95\%)$\~90\%. 
   Esto lo manejan automáticamente algunos softwares estadísticos muchas veces, además de que se tienen ajustes para todo tipo de estimaciones o 
   se contruyeron teniendo alguna de estas cuestiones en cuenta. 
 \end{observacion}
@@ -1513,6 +1514,73 @@ resultado análogo a al TLC que es la aproximación a un normal con un binomial,
 \[ Z=\frac{X-n\theta}{\sqrt{n\theta (1-\theta)}} \]
 Si nos fijamos bien, es escencialmente lo mismo que el anterior caso con la variable de forma de una t. De hecho, las estimaciones 
 y todo son análogas con base a la manera en que se calculan las medias, varianza, diferencias en la binomial. 
+
+
+\chapter{Pruebas de Hipótesis}
+El fin de la estimación es conseguir hacer una inferencia, adquirir un grado de certiduembre sobre alguna característica 
+de la población. Para ello lo que se hace es asumir algo sobre la población, para después realizar procesos que tomen 
+en cuenta características que se conocen de los datos de la población que tengan como fin realizar una estimación con la cual 
+apoyar o rechazar el supuesto inicial. Ese supuesto inicial es la llamada 'hipótesis'
+
+\begin{definicion}{\termino{Hipótesis}}
+  Una declaración sobre un parámetro de una población.
+\end{definicion}
+
+\begin{definicion}{Par de Hipótesis}
+  En una prueba de hipótesis se tienen hipótesis complementarias llamadas nula y alternativa, 
+  denotadas como $H_0$ y $H_1$ respecitvamente. Donde 
+  \begin{itemize}
+    \item $H_0$:$\theta \in \Theta_0$
+    \item $H_1$:$\theta \in \Theta_0^c$
+  \end{itemize}
+\end{definicion}
+Donde $\Theta_0$ denota un conjunto de posibles valores para el parámetro y $\Theta_0^c$ su complemento relativo 
+al universo de valores que puede tomar el parámetro. Por ejemplo, si quisieramos revisar que una media es mayor a otra $\mu_1>\mu_2$,
+la hipótesis nula es que las media es menor o igual $\mu_1\leq \mu_2$ así que $\Theta_0=\conj{x\leq \mu_2}$ serían todos los valores menores o iguales
+a $\mu_2$, mientras que la alterna es que en efecto fuera mayor, es decir, $\Theta_0^c=\conj{x>\mu_2}$.
+
+\begin{definicion}{}
+  Una prueba o 'test' de hipótesis es una regla que específica 
+  \begin{enumerate}
+    \item Para qué valores de la muestra la desición de aceptar $H_0$ es verdadera
+    \item Para qué valores de la muestra $H_0$ se rechaza $\Rightarrow$ $H_1$ se acepta como verdadera
+  \end{enumerate}
+\end{definicion}
+
+El subconjunto del espacio muestral $\Omega$ para el que $H_0$ será rechazado es llamado \termino{región de rechazo} o 
+región crítica. El complemento es entonces llamado la 'región de aceptación'. Hay un montón de debate acerca si debe usarse 
+las palabras 'rechazo' y 'aceptación', así como sus implicaciones, pero esto es mucho más filósofico y semántico. No es de 
+interés revisar aquí, pero es una nota que vale la pena hacer por si llegan a encontrar formas distintas de llamarles en ciertos textos.\\
+
+Aquí viene una pregunta y es el cómo se encuentra la región de rechazo, porque hallarla es también construir la prueba de 
+hipótesis. En general es un recurso increíblemente útil el saber cómo se hace un 'punto de corte' o 'define una frontera', en el contexto 
+de pruebas estadísticas, pero son métodos y un razonamiento que se ha extrapolado a otros ámbitos. 
+
+\section{Prueba de Proporción de Verosímilitud (LRT)}
+Este es el método más general para hallar la región de rechazo, algunas veces siendo incluso la 'mejor' región que 
+puede conseguirse, aunque no siempre el caso. Asumamos que queremos hallar la región de rechazo para el par de hipótesis 
+$H_0$:$\theta \in \Theta_0$ vs $H_1$:$\theta \in \Theta_0^c$. Para esto definimos
+\[ \lambda(x)=\frac{sup_{\Theta_0}L(\theta | x)}{sup_{\Theta}L(\theta | x)}=\frac{L_0}{L_1} \]
+Donde recordemos $L$ es la función de máxima verosímilitud y $\Theta=\Theta_0\cup \Theta_0^c$. $\lambda(x)$ define una región de rechazo
+$\conj{x|\lambda(x) \leq c }$ con $c\in [0,1]$. Usar la función de máxima verosímilitud garantiza ciertas propiedades de suficiencia, entre otras, 
+que terminan por garantizar que sea una región de rechazo válida. \\
+De lo más interesante de está sección y posiblemente lo más usado es el lema Neyman-Pearson y la dinámica de LRT con este.
+
+\begin{lema}
+  SI $C$ es una región crítica de tamaño $\alpha$ y $k$ es una constante tal que 
+  \[ \frac{L_0}{L_1} \leq k \] 
+  \[ \frac{L_0}{L_1} \geq k \]
+  Es decir, $\leq k $ está dentro de $C$ y $\geq k$ está fuera de $C$. Entonces 
+  $C$ es la región crítica más potente de tamaño $\alpha$ para probar $\theta \in \Theta_0$ vs $\theta \in \Theta_0^c$
+\end{lema}
+Para la construcción de la función de Máxima Verosímilitud podemos considerar cualquier función de desnidad de los parámetros $f(x | \theta)$
+si cumple la prueba y tenemos que $\alpha = P_{\theta}(x\in C)$ entonces tenemos una prueba de nivel $\alpha$ o de confianza $(1-\alpha)\times 100$\%
+
+\begin{observacion}
+  Para las pruebas a nivel bayesiano, existe una prueba bayesiana más que el propio LRT
+\end{observacion}
+
+
 
 \chapter{ANOVA}
 
@@ -1581,7 +1649,7 @@ el ordenamiento en un diseño completamente al azar, que discutiremos más adela
 \end{table}
 
 \begin{observacion}
-  En el modelo se asumen los errores como normales porque si $\epsilon_{ij}~N(0,1) \Rightarrow$\\
+  En el modelo se asumen los errores como normales porque si $\epsilon_{ij}\sim N(0,1) \Rightarrow$\\
   $E(Y_{ij})=E(\theta_i + \epsilon_{ij})$\\
   $=E(\theta_i)+E(\epsilon_{ij})$\\
   $=E(\theta_i)$\\
@@ -1616,7 +1684,7 @@ El modelo del ANOVA es muy intuitivo pero no es identificable.
   \[ y_{ij}=\theta_i + \epsilon_{ij} \]
 
   \begin{itemize}
-    \item $\epsilon_{ij}~ N(0, \sigma^2)$ donde $\sigma < \infty$
+    \item $\epsilon_{ij}\sim N(0, \sigma^2)$ donde $\sigma < \infty$
     \item $\epsilon_{ij}$ son independientes; $cov(\epsilon_{ij},\epsilon_{i'j'})=0 \quad \forall i, i', j, j'$ a menos que $i=i' \wedge j=j'$
     \item Homogeneidad de varianzas $\sigma_i^2=\sigma^2 \quad \forall i$
   \end{itemize}
@@ -1697,10 +1765,10 @@ Con 0 no es interpretable, así que se deben usar las sumas de cuadrados, las de
 Esta expresión la podemos reescribir como $SCT=SCE+SCTr$ donde $SCT$ son la suma de cuadrados totales, $SCE$ la suma de cuadrados del error, 
 $SCTr$ la suma de cuadradas de los tratamientos. El revisar la distribución de estás variables y lo que compone el modelo es de interés y 
 la base de la justificación. \\
-Recordemos que \cref{teo:TLC} nos da como resultado que las medias muestrales tienen distribución normal, $\bar{Y_{i}}$~$N$. 
-TLC también aplica a $\mu$ o $\bar{Y}$, pero particularmente, también aplica a para los errores aleatorias. Entonces, $(Y_{ij}-\bar{Y_i})$~$N$
-que por teoremas de \cref{teo:jisq} $(Y_{ij}-\bar{Y_i})^2$~$\chi^2$, lo que implica que $SCE$~$\chi_{n-k}^2$. De manera análoga tendríamos que 
-$SCTr$~$\chi_{k-1}^2$ y $SCT$~$\chi_{n-1}^2$. Que puede razonarse de lo anterior o de manera más clara sustituyendo de la sustitución en 
+Recordemos que \cref{teo:TLC} nos da como resultado que las medias muestrales tienen distribución normal, $\bar{Y_{i}} \sim N$. 
+TLC también aplica a $\mu$ o $\bar{Y}$, pero particularmente, también aplica a para los errores aleatorias. Entonces, $(Y_{ij}-\bar{Y_i}) \sim N$
+que por teoremas de \cref{teo:jisq} $(Y_{ij}-\bar{Y_i})^2 \sim \chi^2$, lo que implica que $SCE\sim \chi_{n-k}^2$. De manera análoga tendríamos que 
+$SCTr \sim \chi_{k-1}^2$ y $SCT \sim \chi_{n-1}^2$. Que puede razonarse de lo anterior o de manera más clara sustituyendo de la sustitución en 
 la expresión de la suma de cuadrados. $\chi_{n-1}^2=\chi_{n-k}^2+\chi_{k-1}^2$.\\
 Ententiendo esto, queda clara que los promedios de las sumas de cuadrados se obtienen dividiendo las sumas de cuadrados con respecto a 
 sus grados de libertad correspondientes, lo que da los llamados 'cuadrados medios'. Por ejemplo, los cuadrados medios de los tratamientos 
@@ -1880,7 +1948,7 @@ $X_1,X_2,...,X_k$ toman valores conocidos al ser lo que se observará para prede
 \end{observacion}
 
 \section{Mínimos Cuadrados}
-Hacemos suposiciones de los parámentos, no todos van a a caer en una misma linea. Pero, el intéres es resumir la información de $n$ 
+Hacemos suposiciones de los parámetros, no todos van a a caer en una misma linea. Pero, el intéres es resumir la información de $n$ 
 puntos ajustando a una línea. Bara esto definimos $S_{xx}$, $S_{xy}$, $S_{yy}$. Estos van a ser valores que van a rimar con conceptos 
 preciamente discutidos en ANOVA pero especialmente vistos en un curso geometría analítica. Para esto primero designamos 
 \[ a = \bar{y} -b\bar{x} \quad b = \frac{S_{xy}}{S_{xx}} \]
@@ -1921,7 +1989,7 @@ relación lineal entre conocidos y observados lo que representamos como
 donde $VarY_i=\sigma^2$, es decir, se debe cumplir homoestacidad de manera en que no asumimos nunca la distribución 
 de $y_1,...,y_n$. De manera más apropiada para tener una mayor explicación y detalle, podemos construir esta relación con el modelo 
 \[ y_i= \alpha + \beta x_i + \epsilon_i \quad i= 1,...,n \]
-Donde recordemos $\epsilon_1,...,\epsilon_n$ son variables aleatorias iid ~$N(0,\sigma^2)$. Mismas hipótesis de errorers aleatorios.\\
+Donde recordemos $\epsilon_1,...,\epsilon_n$ son variables aleatorias iid $\sim N(0,\sigma^2)$. Mismas hipótesis de errorers aleatorios.\\
 Los estimadores lineales son aquellos que $\sum_{i=1}^{n}d_iY_i=\beta$ con $d_1,...,d_n$ constantes conocidas fijas. Un 
 estimador lineal de la pendiente $\beta$ es 
 \[ E(\sum_{i=1}^{n}d_iY_i)=\beta \]
@@ -1947,7 +2015,7 @@ como ya se había mencionado, es la manera más adecuada.
 
 \section{Modelo Condicional Normal}
 Tomemos $n$ pares $(x_1,y_1),...,(x_n,y_n)$ con valores $x_1,...,x_n$ fijos constantes como predictores de $y_1,...,y_n$ valores 
-respuesta observados de $Y_1,...,Y_n$ variables aleatorias independiente $Y_i$~$(\alpha + \beta x_i, \sigma^2)$ $i=1,...,n$. Que todas tengan 
+respuesta observados de $Y_1,...,Y_n$ variables aleatorias independiente $Y_i \sim (\alpha + \beta x_i, \sigma^2)$ $i=1,...,n$. Que todas tengan 
 un $sigma^2$ fijo es lo que garantiza una homoestacidad en la variable que se busca predecir, un supuesto que muchas veces se ignora en 
 en regresiones lineales. Además de esto el modelo $Y_i=\alpha + \beta x_i + \epsilon_i $ que ya se había revisado, sigue siendo el mismo,
 así como el resto de hipótesis que se habían revisado. \\
@@ -2174,16 +2242,16 @@ Al resolver este sistema de ecuaciones, se obtendría la curva que corresponde a
 \section{Bondad de Ajuste}
 Las pruebas de Bondad de Ajuste on aquellas que sirven para revisar si ciertos datos se acoplan a una cierta distribución de 
 probabilidad, esto con el fin de revisar supuestos para pruebas estadísticas competentes al objetivo principal. 
-Tiene tres variantes muy frecuentes: $\chi^2$ para categorías, Kolmogrov-Smirnov para cuantitativas, Shapiro-Wilk para revisar normalidad 
+Tiene tres variantes muy frecuentes: $\chi^2$ para categorías, Kolmogrov-Smirnov, Shapiro-Wilk para revisar normalidad 
 en muestras pequeñas. En realidad hay un montón más de tipos y muchos son también muy útiles y frecuentes pero estos son notoriamente 
 los más comúnes.
-\subsection{$\chi^2$}
+\subsection{ji-cuadrada}
 Los siguientes son las cosas a considerar en el orden de trabajo. Primero tenemos las hipótesis 
 \begin{itemize}
   \item $H_0$: $x\sim f(x)$
   \item $H_1$: $x\not \sim f(x)$
 \end{itemize}
-Después habría que calcular el estadístico de la prueba 
+Donde $f(x)$ es una cierta distribución de proabilidad. Después habría que calcular el estadístico de la prueba 
 \[ \chi ^2 = \sum_{i=1}^{n}\frac{(o_i-e_i)^2}{e_i} \]
 donde $o_i$ es el $i$-ésimo valor observado, $e_i$ el correspondiente valor esperado. 
 La manera en que se cálcula es comunmente a través de la tabla
@@ -2218,7 +2286,48 @@ la frecuencia observada de algún grupo o alguna cosa.
 \subsection{Kolmogrov-Smirnov}
 Esta es una prueba no paramétrica y trabaja con la probabilidad acumulada en lugar de la densidad como en el ejemplo anterior. 
 Esta ocupa una tabla específica. Un patrón en las pruebas estadísticas es el tener que caclular tablas y valores previamente calculados,
-esto llega a ser molesto, la verdad, es de las fortunas que traen consigo los programas estadísticos. 
+esto llega a ser molesto, la verdad, es de las fortunas que traen consigo los programas estadísticos.\\
+El estadístico de prueba está dado por la diferencia entre las probabilidades acumuladas observadas $F_o$ y esperadas $F_e$
+en un cierto momento. Si la máxima diferencia sobrepasa un valor de la tabla específica de Kolmogrov-Smirnov, se rechaza la hipótesis nula.
+\[ D_n=max|F_o-F_e| \]
+Es el estadístico de prueba que nos indica los datos no siguen la distribución esperada si $D_n > D_\alpha$, donde $D_\alpha$ es el valor que se obtiene 
+de las tablas dado un nivel de confianza $\alpha$. Para realizar la prueba primero habría que revisar las hipótesis. 
+
+\begin{itemize}
+  \item $H_0$: $x\sim f(x)$
+  \item $H_1$: $x\not \sim f(x)$
+\end{itemize}
+Es decir, nuestra nula es que los datos tienen una cierta distribución, mientras que la alterna es que no tienen dicha distribución. 
+A veces en la práctica lo que se revisa son varias opciones de distribución y se revisa si no es rechazada por el estadístico de prueba 
+en alguna de ellas para intentar determinar cuál podría ser apropiada. Digamos que $P(X \leq x_i)$ es la probabilidad acumulada para el valor 
+$x_i$, entonces para trabajar la prueba y calcular esperados y observados normalmente se hace la tabla.
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    $X$ & $F_o(x_i)=\frac{i}{n}$ & $F_e(x_i)$ & $D_i$ \\
+    \midrule
+    $x_1$ & \# observaciones hasta $x_1$/$n$ & $P(X\leq x_1)$ & $|F_o(x_1)-F_e(x_1)|$ \\
+    $...$ & $...$ & $...$ & $...$ \\ 
+    $x_n$ & \# observaciones hasta $x_n$/$n$ & $P(X\leq x_n)$ & $|F_o(x_n)-F_e(x_n)|$ \\
+    \bottomrule
+    Total & 1 & 1 &  \\
+  \end{tabular}
+\end{table}
+
+Donde el estadístico de la prueba es $max(D_i)$
+\begin{observacion}
+  Cuando se busca revisar normalidad lo mejor es calular el z-score 
+  con $z=\frac{x-\bar{x}}{s}$ y el acumulado de la esperada es el de normal 
+  estándar en ese caso. 
+\end{observacion}
+
+\subsection{Shapiro-Wilk}
+Este método al final no se explicó porque es algo laborioso y algo 'esotérico' de analizar en el tiempo limitado de clase. 
+Es especialmente molesto de hacer manual porque ocupas un montón de tablas específicas para trabajar el método. 
+El proceso general tiene varias reglas y 'trucos' que requieren de bastante contexto, especialmente la 
+dinámica de ir 'compactando' columnas para cuidar los datos disponibles en las tablas según la muestra.
 
 \chapter{Recursos Adicionales}
 
