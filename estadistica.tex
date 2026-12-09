@@ -1574,12 +1574,132 @@ De lo más interesante de está sección y posiblemente lo más usado es el lema
   $C$ es la región crítica más potente de tamaño $\alpha$ para probar $\theta \in \Theta_0$ vs $\theta \in \Theta_0^c$
 \end{lema}
 Para la construcción de la función de Máxima Verosímilitud podemos considerar cualquier función de desnidad de los parámetros $f(x | \theta)$
-si cumple la prueba y tenemos que $\alpha = P_{\theta}(x\in C)$ entonces tenemos una prueba de nivel $\alpha$ o de confianza $(1-\alpha)\times 100$\%
+si cumple la prueba y tenemos que $\alpha = P_{\theta}(x\in C)$ entonces tenemos una prueba de nivel $\alpha$ o de confianza $(1-\alpha)\times 100$\%, 
+además de cumplor algo llamado uniformemente más poderoso UMP que revisaremos después qué significa.
 
 \begin{observacion}
   Para las pruebas a nivel bayesiano, existe una prueba bayesiana más que el propio LRT
 \end{observacion}
 
+Sea $C$ la región de rechazo de una prueba de hipótesis, entonces para $H_0$:$\theta \in \theta_0$, la prueba hará un error si 
+$x \in C$. Lo que define el error tipo 1 que tiene entonces $P_\theta(x\in C)$. Para  $H_1$:$\theta \in \Theta_0^c$ tendríamos 
+el error tipo dos como $P_\theta(x\in C^c)$ o $1-P_\theta(x\in C)$.
+
+\begin{definicion}{\termino{Función Poder}}
+  La función de poder de una prueba de hipótesis con región de rechazo $C$ para el estimado $theta$ está definida por 
+  \[ \beta (\theta)=P_\theta(x\in C) \] 
+\end{definicion}
+Idealmente $P_\theta(x\in C)=0$ si $\theta \in \theta_0$ y $P_\theta(x\in C)=1$ si $\theta \in \theta_0^c$. Esto no será posible 
+al mismo tiempo que se garantiza un cierto nivel de confianza, en general no sería posibles sin básicamente medir toda la población.
+El detalle es que los números deben de tener sentido porque la función $\beta$ poder se construye para ser continua y por teorema de 
+Dobour no puede haber saltos si $\beta$ es continua, algo que también va a hablar de la manera en qué cambia esta función según la 
+cantidad de población. 
+
+\begin{ejemplo}
+  Sea $X_1,...,X_n$ una mmuestra aleatoria iid$\sim N(\theta, \sigma^2)$ donde conocemos $\sigma^2$. Su LRT 
+  sería con las hipótesis $H_0:\theta \leq \theta_0$ vs $H_1:\theta > \theta_0$. \\
+  $\Rightarrow H_0$ se rechaza si $\frac{(\bar{x}-\theta_0)}{\frac{\sigma}{\sqrt{n}}}>C$ con $C \in \R^+$
+  \[\Rightarrow \beta(\theta)=P_\theta(\frac{(\bar{x}-\theta_0)}{\frac{\sigma}{\sqrt{n}}}>C)\]
+  \[ = P(\frac{(\bar{x}-\theta)}{\frac{\sigma}{\sqrt{n}}}>C + (\frac{\theta_0-\theta}{\frac{\sigma}{\sqrt{n}}})) \]
+  \[ = P(Z> C + (\frac{\theta_0-\theta}{\frac{\sigma}{\sqrt{n}}})) \]
+  Donde por continuidad y rango de $\beta$, $\lim_{\theta \rightarrow - \infty} \beta(\theta)=0$ y 
+  $\lim_{\theta \rightarrow + \infty} \beta(\theta)=1$. Además, $\beta(\theta_0)=\alpha$ si $P(Z>C)=\alpha$
+\end{ejemplo}
+
+Lo usual es que $P_\theta(x\in C)$, la probabilidad de que los valores en la estimación caigan en la región de rechazo, depende de 
+$n$, por lo que si $n$ puede elegirse, entonces puede determinarse el $n$ apropiado para el experimento. De aquí es de donde viene la noción
+de poder estadístico y 'muestra'.\\
+
+Si en este último ejemplo quisiéramos un error de tipo 1 de 0.1 y un error 0.2 de tipo 2, si $\theta \geq \theta_0 + \sigma$. Tendríamos que 
+elegir qué $C$ y $n$ son apropiadas para esto. Como $\beta(\theta)$ es creciente y buscamos que $\beta(\theta_0)=0.1$ y 
+$\beta(\theta_0+\sigma)=0.8$, si $C=1.28$ 
+\[ \Rightarrow \beta(\theta_0)=P(Z>1.28)=0.1 \]
+Ahora para $\beta(\theta_0+\sigma)= P(Z>1.28-\sqrt{n})=0.8$
+\[ P(Z>-0.84)=0.8 \] 
+\[ \Rightarrow 1.28-\sqrt{n}=-0.84 \]
+\[ \sqrt{n}=2.12 \] 
+\[ n = 4.49 \sim 5 \]
+Así que ajustar $C=1.28$ y $n=5$ daría error tipo 1 de 0.1 y un error 0.2 de tipo 2 en este caso concreto. Pero de está manera 
+es que es que se contruyen regiones de rechazo y se revisa la cantidad de muestra necesaria para cumplir con ciertas condiciones.
+
+\begin{definicion}
+  Para $\alpha \in [0,1]$, una prueba con $\beta(\alpha)$ es una prueba de nivel $\alpha$ si 
+  \[ \sup_{\theta \in \Theta_0}\beta(\theta)\leq \alpha \]
+\end{definicion}
+A veces se hace una distinción entre prueba de 'nivel' y de 'tamaño'. La prueba de 'tamaño' sería 
+$\sup_{\theta \in \Theta_0}\beta(\theta) = \alpha $.\\
+
+Cabe hacer el remarque de que si una hipótesis estadística espesifica compleetamente la distribución se conoce como 
+hipótesis simple, si no, se conoce como hipótesis compuesta. Además, si el verdadero valor parámetro $\theta$ es 
+$\theta_0$ y el estadístico incorrectamente concluye que $\theta = \theta_1$, está cometiendo error tipo 1 $\alpha$
+(Aceptar $H_1$ cuando $H_0$ es correcta). Si el verdadero valor de $\theta$ es $\theta_1$ y el estadístico concluye 
+incorrectamente que $\theta = \theta_0$, está cometiendo error tipo 2 $\beta$ (Aceptar $H_0$ cuando $H_1$ es correcta). 
+La medida del conjunto de la región crítica es la probabilidad de cometer error tipo 1 y el llamado nivel de significancia.\\
+
+LRT da da buenos resultados pero como normalmente solo se fijan en $\alpha$, se diseñan pruebas para cosas específicas. Por ejemplo, 
+si tenemos $H_0$:$\theta = \theta_0$ y $\sqrt{n}(\bar{x}-\theta_0) \sim N(0,1)$ si $\theta = \theta_0$. Rechazamos $H_0$ si 
+$|\bar{x}-\theta_0|\geq z_{\alpha/2}\sqrt{n}$, esto ya que $P(z \geq Z_{\alpha/2})=\alpha/2$. 
+Las variables $Z_{\alpha/2}$ son los dichos puntos de corte. 
+
+\begin{definicion}
+  Sea $T$ una clase de pruebas para evaluar las hipótesis $H_0$:$\theta = \theta_0$ vs $H_1$:$\theta \in \Theta_0^c$.
+  Una prueba en la clase $T$ con $\beta(\theta)$, es uniformemente más poderoso (UMP) si $\beta(\theta)\geq\beta '(\theta)$
+  $\forall \theta \in \Theta_0$ y todo $\beta ' (\theta)$ función de poder de una prueba en la clase $T$. 
+\end{definicion}
+Cabe aclarar varios detalles importantes a notar. Primero, en esa clase $T$ está hecha para qué todas las pruebas de hipótesis 
+sean del mismo nivel $\alpha$. El UMP no necesariamente existe, esto es algo de evidente de ver al revisar cómo se construyen los LRT 
+y esto no necesariamente determina un conjunto convexo. Mucho del valor de estos temas viene con que hay que extender criterios y 
+contenciones para pruebas unión-intersección, intersección-unión  que son temas sumamente interesantes pero requieren mucho trabajo de 
+conjuntos y por eso fueron omitidos pero es algo que merece al menos mencionar. La escencia de este último enfoque es similar solo que 
+hay que tener cuidado y contemplar supremos dadas uniones e interesecciones arbitrarias de forma similar a teoría de medida. \\
+
+\section{p-valor}
+
+\begin{definicion}{\termino{p-valor}}
+  Un p-valor $p(X)$ es el estadístico de una prueba que satisface $p(x)\in [0,1]$ $\forall x$ en la muestra.
+  Un pequeño $p(X)$ de evidencia que $H_1$ es verdadero. Un p-valor es válido si $\forall \theta \in \Theta_0$ y 
+  $\alpha \in [0,1]$
+  \[ P_\theta (p(X)\geq \alpha)\geq \alpha \] 
+\end{definicion}
+Si $p(X)$ es válido, es sencillo construir una prueba de nivel $\alpha$ basada en $p(X)$. La prueba que rechaza 
+$H_0 \iff p(X)\leq \alpha$ es una prueba de nivel $\alpha$ por la definición. El concepto aquí es intuitivo y queda claro 
+que está precisamente construido como una herramienta con la cual elegir una desición binaria dado un cierto valor continuo. Lo 
+que puede ser complicado es que es un concepto algo ambiguo, pues es una definición algo abstracta, no es que el p-valor tenga una 
+forma muy definida, para esto se establece 
+
+\begin{teorema}
+  Sea $W(X)$ un estadístico de prueba tal que grandes volumenes de $W$ dan evidencia que $H_1$ es verdadero, entonces 
+  $\forall x$ en la muestra definimos 
+  \[ p(X)=sup_{\theta \in \Theta_0}P_\theta(W(X)\geq W(x)) \]
+  $\Rightarrow p(X)$ es un p-valor válido
+\end{teorema}
+Este es la forma que tienen la mayoría de $p-valores$ utilizados en estadística y la idea es semejante a la popular y van en línea con los tipos 
+de errores. El p-valor sería la mínima cota superior de las probabilidades que el estadístico estuviera fuera o fuese mucho mayor de lo que 
+se estimo, en general es esa idea, que lo real se salga de lo estimado.
+
+\begin{ejemplo}
+  Sea $X_1,...,X_n$ como muestra aleatoria de $n(\mu, \sigma^2)$ y sea $H_0:\mu=\mu_0$ vs $H_1:\mu \not \mu_0$.\\
+  LRT rechaza $H_0$ para valores grandes de $W(X)=\frac{|\bar{X}-\mu_0|}{\frac{s}{\sqrt{n}}}$ si $\mu=\mu_0$,
+  no importa $\sigma$, $\frac{(\bar{X}-\mu_0)}{\frac{s}{\sqrt{n}}}\sim T_{n-1}$ entonces la probabilidad no varía, 
+  así que $p(X)=2P(T_{n-1}\geq \frac{|\bar{X}-\mu_0|}{\frac{s}{\sqrt{n}}})$. Así es como se hacen las pruebas de hipótesis.
+\end{ejemplo}
+
+Los temas que siguen a revisar son propiamente la discusión sobre funciones de pérdida y optimalidad, pero nuevamente, 
+son temas que no son de el mayor interés práctico directo. Tal vez lo único que merciera mencionar es la función potencia, la cuál resume 
+la información sobre los errores tipo 1 y tipo 2 y es de interés en construcción y diseño de pruebas. 
+
+\begin{definicion}{\termino{Función Potencia}}
+  Considerando una prueba estadística de $H_0$ vs $H_1$ 
+  es   
+  \[ \Pi (\theta )=\left\{
+  \begin{array}{l}
+    \alpha(\theta) \quad \text{para los valores de } \theta \text{ asumidos bajo }H_0\\
+    1-\beta(\theta) \quad \text{para los valores de } \theta \text{ asumidos bajo }H_0
+  \end{array}
+\right.\]
+\end{definicion}
+De la pura definición vemos que es una función que resume la información de la probabilidad de cometer error tipo 1 así como la 
+probabilidad de cometer un error de tipo 2. Otros detalles como sus utilidades y propiedades, quedan pendientes.
 
 
 \chapter{ANOVA}
