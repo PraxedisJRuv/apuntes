@@ -1622,14 +1622,78 @@ Ahora para $\beta(\theta_0+\sigma)= P(Z>1.28-\sqrt{n})=0.8$
 Así que ajustar $C=1.28$ y $n=5$ daría error tipo 1 de 0.1 y un error 0.2 de tipo 2 en este caso concreto. Pero de está manera 
 es que es que se contruyen regiones de rechazo y se revisa la cantidad de muestra necesaria para cumplir con ciertas condiciones.
 
+\begin{ejemplo}
+  Revisemos un caso muy puntal para intentar entender la dinámica gener del error tipo 1 y tipo 2.
+  Supongamos que se está en una elección y queremos saber si nuestro candidato va ganando y para ello encuestamos a 15 personas.
+  Nuestra variable aleatoria $Y$ sería entonces cuántos están a favor de nuestro candidato. Admeás pensemos que si en efecto tiene la 
+  preferencia mayoritaria, $\theta >0.05$ no es imposible que tuvieramos $Y=0$ porque la muestra es pequeña, pero aún así 
+  sería improbable. Consideremos 
+  \[ H_0 : \theta = 0.5 \]
+  \[H_1: \theta< 0.5 \]
+  Entendiendo $\theta$ como la proporción de preferencia de la gente en nuestro candidato. En este caso el error tipo 1 es decir que va a perder 
+  cuando en realidad va a ganar, mientras que el error tipo 2 es que decir que va a ganar cuando va a perder. Ambos son errores 
+  costosos a nivel de gasto en campaña y de capital político, pero revisemos cómo calcularlos. Para realmente tener una prueba en la 
+  cual calcular los errores tipo 1 y tipo 2, requerimos de una región de rechazo, hemos visto que esto les define y la región de rechazo 
+  tiene mucha influencia cómo podremos revisar en el siguiente ejemplo que es una extensión general de este caso. Para este problema nosotros
+  podemos definir nuestra propia región de rechazo al tanteo o con nuestra intuición, para fines de azar, digamos que nuestra región de rechazo 
+  es $\conj{Y\leq 2}$, es decir, si conseguimos de las 15 personas 2 o menos personas que prefieren a nuestro candidato, entonces asumimos que 
+  no va a ganar.
+  \[ \alpha = P(Y\leq 2 \text{ cuando } \theta = 0.5)= \binom{15}{0}(0.5)^{15}+\binom{15}{1}(0.5)^{15}+ \binom{15}{2}(0.5)^{15} \]
+  \[ = 0.004 \]
+  Es decir, tenemos un 0.4\% de probabilidad de cometer un error de tipo 1, de decir que va a perder cuando en realidad va a ganar. 
+  Por el otro lado, para calcular el error de tipo 2 tendríamos que hacerlo para un caso concreto, para un valor concreto de 
+  $\theta \leq 0.5$ como pudiera ser $\theta = 0.3$
+  \[ \beta = P(Y\leq 2 \text{ cuando } \theta = 0.3)= \sum_{y=3}^{15}\binom{15}{y}(0.3)^{y}(0.7)^{15-y} \]
+  \[ \beta = 0.873 \]
+  Es una probabilidad muy grande de cometer el error tipo 2 y tiene que ver con qué tan cerca está $0.3$ de $0.5$,
+  si en lugar hubieramos escogido $\theta = 0.1$ puede revisarse de manera análoga que $\beta = 0.184$, la cuál es una probabilidad mucho 
+  menor, porque el caso extremo de que nadie la apoye también es difícil de probar con esa región de rechazo y poca muestra. Esta 
+  es la dinámica que jugan muestra y región de rechazo en los tipos de errores.
+\end{ejemplo}
+
+\begin{ejemplo}
+Revisemos otro ejemplo el poder estadístico. Tomemos $x \sim Binom(5,\theta)$ con 
+\[ H_0: \theta \leq \frac{1}{2} \]
+\[ H_1: \theta > \frac{1}{2} \] 
+Si todos los intenteos son éxitosos, 
+\[ \Rightarrow \beta_1(\theta)=P_\theta(x\in C)= P_\theta(X=5)=\theta^5 \]
+\[ \beta_1(\theta) \leq (\frac{1}{2})^5= 0.0312 \quad \forall \theta \leq \frac{1}{2} \]
+Pero entonces $1-\beta=0.97$, tendíramos error tipo 2 del $\sim 97$\%. Así que a medida que aumentamos la región de rechazo, 
+aceptamos $H_0$ con menor frecuencia. Pero si reducimos la región de rechazo para mejorar $\alpha$, $\beta$ empeora.
+\end{ejemplo}
+
+
+
 \begin{definicion}
   Para $\alpha \in [0,1]$, una prueba con $\beta(\alpha)$ es una prueba de nivel $\alpha$ si 
   \[ \sup_{\theta \in \Theta_0}\beta(\theta)\leq \alpha \]
 \end{definicion}
 A veces se hace una distinción entre prueba de 'nivel' y de 'tamaño'. La prueba de 'tamaño' sería 
-$\sup_{\theta \in \Theta_0}\beta(\theta) = \alpha $.\\
+$\sup_{\theta \in \Theta_0}\beta(\theta) = \alpha $.
 
-Cabe hacer el remarque de que si una hipótesis estadística espesifica compleetamente la distribución se conoce como 
+\begin{ejemplo}
+  Revisemos cómo se trabaja con el lema Neyman-Pearson y cómo funciona la potencia estadística. Primero considermos
+  que tenemos valores $x$ y queremos saber a qué distribución pertenecen y supongamos
+  \[ H_0: x \sim N(10,1) \]
+  \[ H_1: x \sim N(13,1) \] 
+  \[ \Rightarrow \Lambda(x) = \frac{f(x | H_1)}{(f(x | H_0))} \geq k \text{ por Lema Neyman-Pearson hacemos esta construcción}\]
+  \[ \Rightarrow \frac{\frac{1}{\sqrt{2\pi}}e^{\frac{-(x-13)^2}{2}}}{\frac{1}{\sqrt{2\pi}}e^{\frac{-(x-10)^2}{2}}} \geq k \]
+  Esto se va a simplificar hasta tener que $x \geq$ algo que depende de $k$. Note que solo hay dos incógnitas $x$ y $k$, el resto son constantes
+  así que ese valor que depende de $k$ es un valor $C$ tal que 
+  \[ P(x \geq C |  H_0)=0.05 \text{ esto es porque 0.05 es el valor de } \alpha\] 
+  \[ P(\frac{x-10}{1} \geq \frac{C-10}{1})=0.05\]
+  \[ P(Z\geq C-10)=0.05 \]
+  Para que esto último se verdad debe cumplirse que $C-10 = 1.645 \Rightarrow C = 11.645$. Y así se construye la región de rechazo 
+  $C$ utilizando el Lema Neyman-Pearson. Pero queda revisar cómo se cálcularía la potencia estadística. Que en este caso es muy similar 
+  a cómo calculamos $C$ dado un $\alpha$, pero aquí ya tenemos $C$, lo que buscamos es $\beta$
+  \[ \beta = P(x \geq 11.645 | H_1)\]
+  \[ P(Z \geq \frac{11.645-13}{1}) = P(Z \geq -1.355) \sim 0.9123 \] 
+  Aquí debería quedar claro tras este proceso las pruebas tienden a pensarse y diseñarse en base al error tipo 1 y el error tipo 2 es 
+  algo que se debe revisar después, en este caso son errores meramente teóricos y no se construyo cómo otras pruebas o puntos de corte que si fueron 
+  pensados en base a los dos tipos de error. Es ciertamente importante tener todo este contexto al momento de pensar y seleccionar pruebas. 
+\end{ejemplo}
+
+Cabe hacer el remarque de que si una hipótesis estadística espesifica completamente la distribución se conoce como 
 hipótesis simple, si no, se conoce como hipótesis compuesta. Además, si el verdadero valor parámetro $\theta$ es 
 $\theta_0$ y el estadístico incorrectamente concluye que $\theta = \theta_1$, está cometiendo error tipo 1 $\alpha$
 (Aceptar $H_1$ cuando $H_0$ es correcta). Si el verdadero valor de $\theta$ es $\theta_1$ y el estadístico concluye 
