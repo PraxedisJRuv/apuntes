@@ -312,6 +312,11 @@ formalmente.
   Componente que represeta el tráfico de peticiones entre mútilpes
   servidores para evitar saturaciones.
 \end{definicion}
+
+
+\part{Python}
+
+
 %% ============================================================
 \part{C++}
 %% ============================================================
@@ -439,6 +444,74 @@ no serviría nada porque no hay tamaños definidos para los punteros sin tipo, h
 operarlo propiamente. Convenientemente el tipo es $char$, que tiene justo tamaño 1.\\
 \textbf{Nota:} A día de hoy, lo mejor es utilizar $std::byte$ en lugar de $char$ para estos propósitos justo porque
 está diseñado para combatir ese uso un poco extraño que se había heredado de C.
+
+
+\part{R}
+
+\chapter{Bases}
+
+Para instalar un paquete hay que usar $install.packages("\text{nombre del paquete}")$. Para revisar qué paquetes se tienen instalados 
+se puede revisar la pestaña "Packages" en el recuadro de archivos en la interfaz de R, ahí también hay links a documentación sobre los paquetes 
+Aquí también es donde se pueden borrar los paquetes y administrarlos en general. Para usar las funciones del paquete muchas veces se recomienda 
+precargalas en el script usando $library(\text{nombre paquete 1}, \text{ nombre paquete 2})$, pero he notado que después de un tiempo de ejecutar 
+la función hay que volver a precargar todo, además que precargar paquetes aquí es una experiencia molesta y muy mala para aprender, prefiero
+tengo la costumbre de especificar su provenencia no solo de Python, pero de C++, así que creo que lo mejor es usar librería::$función()$.
+
+\section{Importación de Datos}
+Hay muchas opciones para importar datos en R para realizar su análisis estadístico. R nativamente cuenta 
+con la función $scan()$, pero es mayormente útil para formatos viejos, además de que la manipulación y ajuste 
+de los datos leídos con $scan()$ es muy incómoda. Una de las razones por las que es medio obsoleta es porque R asumía 
+que el usuario sabía Perl para ir manipulando los datos y preparalos para el análisis, además de que como se hicieron 
+paquetes para formatos nuevos, no hubo mucho razón de actualizar esos apartados. También es cierto que R a día de hoy luego se utiliza más para conectarse a bases de datos 
+y esas funcionalidades son bastante sólidas, no generan la clase de problemas de $scan()$. De hecho, la propia documentación de R 
+recomienda no usar estás funciones y en su lugar usar $read()$, pero es solo para ciertos formatos que no son tan comúnes y hay que contemplar
+varios detalles.\\
+$read.csv()$ y $read.csv2()$ son tal vez los más usados pero hay que tener mucho cuidado con saber en qué formato está guardado el 
+archivo en cuanto a utf-8 o similares, ya que si no se específica, es probable que falle, especialmente si los archivos se hicieron en 
+una computadora con español como lengua por defecto.
+
+\begin{definicion}[read\_excel]
+  $readxl::read\_excel()$ es una forma muy sólida con la cual leer archivos excel. Requiere instalar $readxl$, pero tiene 
+  muchos ajustes que lo hacen óptimo para leer archivos $xlsx$, $xls$. \\
+  El principal parámetro es el $"path"$, pero también se pueden añadir 
+  \begin{itemize}
+    \item $sheet="\text{nombre hoja}"$, $sheet=2$ se puede especificar la hoja del excel con índice o nombre.
+    \item $range="\text{A1:E20}"$ se pueden especificar el rango de celdas.
+    \item $na="\text{NA}"$ para manejar de alguna forma los datos nulos o llenarlos de alguna forma.
+    \item $skip=3$ para saltar una cantidad de filas específicas al leer si si tienen.
+  \end{itemize}
+\end{definicion}
+
+\section{Vectores}
+El tipo de dato más común y escencial en R.
+
+
+\section{Lista}
+
+\subsection{Apply}
+Hay una serie de funciones que sirven para aplicar una función a una lista, son formas mucho más sencillas de modificar los valores 
+de un factor de alguna forma concreta sin tener que trabajar directamente con ciclos $for$. En general es mejor que usar un $for$ porque 
+resume bastante código.
+
+\begin{definicion}[lapply]
+  $lapply(l,fun)$ aplica a la lista $l$ una función $fun$. A cada entrada de la lista le aplica la función de manera individual.
+\end{definicion}
+Si tuviermos una lista $l$ con las calificaciones por semestre de alguna carrera y usaramos $lapply(l,mean)$ retornaría 
+una lista con las medias por cada semestre. $lapply(l,quantile)$ retornaría el IQR de las calificaciones. \\
+
+\begin{definicion}[replicate]
+  Es más segura que y rápida que $vapply$
+\end{definicion}
+
+\section{Datos aleatorios}
+R tiene un montón de formas de generar datos aleatorios para todo tipo de cosas y con muchas específicaciones.
+ 
+\begin{definicion}[sample]
+  $sample(x,size)$ sirve para seleccionar $size$ valores aleatorios de un vector $x$.
+\end{definicion}
+
+
+
 \printindex
 
 \end{document}
