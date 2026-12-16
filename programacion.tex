@@ -313,11 +313,11 @@ formalmente.
   servidores para evitar saturaciones.
 \end{definicion}
 
-
 \part{Python}
 
 
 %% ============================================================
+
 \part{C++}
 %% ============================================================
 
@@ -385,38 +385,38 @@ que pudiera servir para más proyectos de fondo trabajando C++.
   Sirve como un gestor de memoria. Reserva "bloques" que vendrían a ser espacios de memoria contiguos de un determinado tamaño
   especifico y puede guardar cosas en estos. A medida que se requieren guardar más cosas, puede crear más bloques si son requeridos
   o reasignar a bloques o espacios de bloques ya vacíos. El manejo de vaciar y asignar valores a los bloques es parte de la memory 
-  pool que preferentemente trabaj con $templates$ para garantizar poder guardar distintos tipos de información en la misma memoria. 
+  pool que preferentemente trabaj con \textbf{templates} para garantizar poder guardar distintos tipos de información en la misma memoria. 
 \end{definicion}
 El sistema en el que se sabe qué bloques están ocupados y cuáles vaciados es a través de punteros de manera similar a cómo funciona 
-una $linked list$ solo que los nodos se definen dentro de la propia clase de la memory pool y están contenidos dentro de los bloques 
+una \textbf{linked list} solo que los nodos se definen dentro de la propia clase de la memory pool y están contenidos dentro de los bloques 
 de memoria para que el coste a nivel memoria de tener el manejo de espacios sea cero. Como si prestaras la casa a quien la vende en 
 lo que se vende.\\
-Para reservar memoria que pueda ser usada después puede hacerse con operadores de $std::byte$ o $char$. En C se usaba $char$ precisamente
-porque uno equivale a un $byte$, pero C++ moderno ya cuenta con la implementación dedicada de $std::byte$ como tipo justo para estas operaciones
-de memoria. Otra opción es el operador $new$ que también reserva memoria, pero debe usarse de manera particular para no generar memoria adicional,
-ya que normalmente $new$ tiene que ver con punteros, al menos es el uso con el que yo estaba familiarizado. Lo clave es hacerlo sin llamar
+Para reservar memoria que pueda ser usada después puede hacerse con operadores de \texttt{std::byte} o \texttt{char}. En C se usaba \texttt{char} precisamente
+porque uno equivale a un \texttt{byte}, pero C++ moderno ya cuenta con la implementación dedicada de \texttt{std::byte} como tipo justo para estas operaciones
+de memoria. Otra opción es el operador \texttt{new} que también reserva memoria, pero debe usarse de manera particular para no generar memoria adicional,
+ya que normalmente \texttt{new} tiene que ver con punteros, al menos es el uso con el que yo estaba familiarizado. Lo clave es hacerlo sin llamar
 un constructor\\
 Parte de lo que se hace es garantizar que la memoria contigua que se reserva sea de especificaciones adecuadas, que sea 
 "alindeada", que significa que los bloques sean del tamaño necesario para el tipo de dato, sabemos que no se debe reservar lo mismo para
-un $integer$ que para un $double$ o un $long long$. 
+un \textbf{integer} que para un \textbf{double} o un \textbf{long long}. 
 
-\begin{definicion}[$size\_t$]
+\begin{definicion}[\termino{\texttt{size\_t}}]
   Es una manera particular de C++ para indicar que hablamos de un entero que es siempre positivo. Normalmente se usa para 
   contar bytes, tamaños o para manejo de índices.
 \end{definicion}
 
-\begin{definicion}[$new(size\_t bytes)$]
-  A diferencia de $new T()$ , este no llama al constructor de $T$ precisamente porque no se le está dando un tipo concreto 
-  al que declarar. Solo pide al sistema una cantidad $size\_t$ de $bytes$ sin usar.
+\begin{definicion}[\termino{\texttt{new(size\_t bytes)}}]
+  A diferencia de \texttt{new T()} , este no llama al constructor de \texttt{T} precisamente porque no se le está dando un tipo concreto 
+  al que declarar. Solo pide al sistema una cantidad \texttt{size\_t} de \texttt{bytes} sin usar.
 \end{definicion}
 
-\begin{definicion}[$alignof$]
+\begin{definicion}[\termino{\texttt{alignof}}]
   Sirve para que la reservación de memoria se haga una dirección adecuada y cuidando las direcciones de tamaños $2^{n+1}$ 
   a las que están las computadoras acostumbradas a leer. Si se descuadran las posiciones de las reservas, puede haber
   problemas al momento de la lectura de los datos. 
 \end{definicion}
 
-\begin{definicion}[$static\_cast$]
+\begin{definicion}[\termino{\texttt{static\_cast}}]
   Funciona para convertir un tipo de dato a otro, de manera que a nivel compilación, entienda que la manera en que 
   se declara una variable es distinto al que se busca tenerla. Convierte de un tipo a otro de manera muy segura siempre
   que se tenga claro y quiere hacer eso durante la compilación.
@@ -433,84 +433,309 @@ void* ptr = get_memory();
 void* next_chunk = ptr + 32;
 \end{lstlisting}
 
-En (1), el opoderador new reserva una cantidad de bytes y retorna un puntero de tipo void*,
-que es un puntero de tipo genérico. $static_cast$ se asegura que ese puntero de tipo ambiguo 
-sea considerado como uno de tipo $char$ ya que este es más apropiado de utilizar para operaciones.\\
-(2) Es porque si se quisiera imprimir el puntero de tipo $char$, me daría un error porque lo guardé ahí
+En (1), el opoderador \texttt{new} reserva una cantidad de bytes y retorna un puntero de tipo \texttt{void*},
+que es un puntero de tipo genérico. \texttt{static\_cast} se asegura que ese puntero de tipo ambiguo 
+sea considerado como uno de tipo \texttt{char} ya que este es más apropiado de utilizar para operaciones.\\
+(2) Es porque si se quisiera imprimir el puntero de tipo \texttt{char}, me daría un error porque lo guardé ahí
 no tiene por qué ser texto, así que el programa tronaría, pero si se específica que se trata de un puntero 
 ambiguo, entonces simplemente se imprimiría su dirección de memoria.\\
-La importancia de pasar de $void*$ a $char$ podemos revisalra en (3). Si quisieramos hacer aritmética de punteros,
+La importancia de pasar de \texttt{void*} a \texttt{char} podemos revisalra en (3). Si quisieramos hacer aritmética de punteros,
 no serviría nada porque no hay tamaños definidos para los punteros sin tipo, hay que tenerlo en un tipo para poder
-operarlo propiamente. Convenientemente el tipo es $char$, que tiene justo tamaño 1.\\
-\textbf{Nota:} A día de hoy, lo mejor es utilizar $std::byte$ en lugar de $char$ para estos propósitos justo porque
+operarlo propiamente. Convenientemente el tipo es \texttt{char}, que tiene justo tamaño 1.\\
+\textbf{Nota:} A día de hoy, lo mejor es utilizar \texttt{std::byte} en lugar de \texttt{char} para estos propósitos justo porque
 está diseñado para combatir ese uso un poco extraño que se había heredado de C.
-
 
 \part{R}
 
 \chapter{Bases}
 
-Para instalar un paquete hay que usar $install.packages("\text{nombre del paquete}")$. Para revisar qué paquetes se tienen instalados 
+Para instalar un paquete hay que usar \texttt{install.packages("\text{nombre del paquete}")}. Para revisar qué paquetes se tienen instalados 
 se puede revisar la pestaña "Packages" en el recuadro de archivos en la interfaz de R, ahí también hay links a documentación sobre los paquetes 
 Aquí también es donde se pueden borrar los paquetes y administrarlos en general. Para usar las funciones del paquete muchas veces se recomienda 
-precargalas en el script usando $library(\text{nombre paquete 1}, \text{ nombre paquete 2})$, pero he notado que después de un tiempo de ejecutar 
+precargalas en el script usando \texttt{library(\text{nombre paquete 1}, \text{ nombre paquete 2})}, pero he notado que después de un tiempo de ejecutar 
 la función hay que volver a precargar todo, además que precargar paquetes aquí es una experiencia molesta y muy mala para aprender, prefiero
-tengo la costumbre de especificar su provenencia no solo de Python, pero de C++, así que creo que lo mejor es usar librería::$función()$.
+tengo la costumbre de especificar su provenencia no solo de Python, pero de C++, así que creo que lo mejor es usar \texttt{librería::función()}. La
+pregunta inmediata a esto, especialmente después de mencionar otros lenguajes es ¿por qué R?
+
+\begin{itemize}
+  \item Código abierto
+  \item Descendiente directo de S 
+  \item RStudio
+  \item Ventajas del alto lenguaje
+  \item R como entorno y lenguaje de expresión
+\end{itemize}
+
+Estás características lo vuelven especial, tal vez a simple vista no se aprecia tanto pero cuando se le compara con su competencia, resalta 
+de manera más concreta. \textbf{JASP} es R pero un interfaz visual cómoda, el problema es que para muchos datos puede ser ineficiente 
+además de que está limitado a menos funcionalidades y muchas características de cualquier forma requieren que sepas escribir código en R. 
+\textbf{SAS} es caro y personalmente su sintáxis me parece atroz y molesta, lo único que entiendo es mucho más ventajoso tiene que ver con 
+el manejo e importación de +50,000 datos, ahí se vuelve mejor que R y en cierta forma también mejor que Python, que hablando de. 
+\textbf{Python} a mí me gusta mucho más R, me es un lenguaje más familiar, pero es cierto que para alguien sin ninguna familiaridad en 
+programación puede llegar a tener problemas una curva muy elevada en comparación de R que se ahorra muchas abstracciones, si añadimos librerías 
+el caso sigue siendo el mismo, las de Python permiten mucho más pero requieren más trabajo. \textbf{SPSS} al igual que SAS está limitado por 
+una barrera de cobro muy alta. Como estos sigue habiendo un montón, cada uno con sus pros y contras, entre los más sonados están Minitab, 
+S-Plus, Stata, Systat. Cabe resaltar que muchos de estos programas tienen conexión binaria con R aunque la propia documentación de R 
+no lo recomienda.
+
+\begin{itemize}
+  \item R nació en 1992, la documentación previa es propiamente de S (sigue siendo útil)
+  \item La mayoría de documentos sobre el uso y manejo a nivel sistema están pensados para UNIX, pero hay 'traducciones' a Windows y Mac
+  \item Se va a intentar cubrir todo lo posible con R base, pero se recomiendan y usarán algunas librerías CRAN
+\end{itemize}
+
+\section{Recomendaciones y Generalidades}
+
+Recomendaciones escenciales para el buen uso de R son
+\begin{itemize}
+  \item Mantener estructuras de carpetas simple y consistente
+  \item Siempre trabajar dentro de R Projects, separados propiamente
+  \item Nombrar correctamente las variables
+  \item Comentar y documentar lo mayor posible. Especialmente en limpieza de datos y elección de métodos
+  \item Usar las librerías explícitamente y evitar importacion directa.
+  \item Tener scripts en orden apropiado de corrida.
+  \item Evitar copiar y pegar códgio
+\end{itemize}
+
+Sobre el script donde vas a escribir en general es importante que se sencillo para otros leerlo así que 
+\begin{itemize}
+  \item Usa espacios y sangrías para que sea cómodo de leer
+  \item Nombres de variables concisos 
+  \item Comenta donde tengas problemas
+  \item Remueve del script todo lo que no sea para resolver el problema
+\end{itemize}
+
+Al presentarse dudas o errores, ¿qué debería hacerse? Estas son mis recomendaciones 
+generales si apenas vas aprendiendo. La IA es muchas veces lo peor cuando vas aprendiendo, si ya conoces R, ya sabrás 
+como construir la pregunta de manera adecuada y revisar que el código que le pidas encaje con el problema y código que tienes, 
+así como revisar que la solución tenga sentido. Cuando se va empezando y se le pide código a la IA puede ser contraproducente.
+\begin{enumerate}
+  \item Leer documentación o autodocumentación
+  \item 'probar' y 'moverle'
+  \item Buscar en foros
+  \item Preguntar a alguien
+  \item Preguntar a la IA
+\end{enumerate}
+
+Los datos "nulos" pueden presentarse de varias formas según el tipo de falta
+\begin{itemize}
+  \item NA   $->$ datos faltantes
+  \item NaN  $->$ not a number
+  \item NULL $->$ Ausencia de valor
+\end{itemize}
+
+Algunas convenciones y notas importantes sobre el uso de R son 
+\begin{itemize}
+  \item Procurar usar la asignación \texttt{<-}
+  \item Para escribir strings/char usar dobles comillas ''char''
+  \item La indexación comienza en 1
+  \item Los logaritmos si no se especifica, son neperianos
+  \item Tener cuidado con la notación en la documentación
+\end{itemize}
+
+Las funcionalidades de RStudio que siempre pueden salvarte son las siguientes. Ojo que hay quienes desaconsejan el tener 
+un archivo \texttt{.RData} en cada proyecto, a mí personalmente me es muy útil para poder cerrar R, irme a hacer alguna cosa y volver 
+donde había dejado el trabajo, hay quienes desaconsejan esto y tienen sus motivos como el que crea una dependencia y malas práctictas 
+especiakmente al consumo de memoria cuando gente que no programa va a aprendiendo R. Yo no puedo desaconsejarlo por lo mismo, de que a mí 
+me ha sido muy útil.
+\begin{itemize}
+  \item Recordar al inicio y al final de todo proyecto, usar el comando \texttt{SessionInfo()}
+  \item El mayor salvavidas para acceder a documentación de cualquien función \texttt{function} es \texttt{?function} y \texttt{??function}
+  \item .RDAta y .Rhistory 
+\end{itemize}
+
+A nivel práctico de manejo de R, podemos considerar que R solo cuenta con los siguientes tipos. En realidad, 
+R sí cuenta con datos tipo integer, string, entre otros. Pero para efectos prácticos, 
+solo se operan los siguientes
+\begin{itemize}
+  \item double (númerico)
+  \item character 
+  \item bool
+\end{itemize}
+
+R almacena estos datos en las siguientes estructuras de datos. Están ordenados del orden que más a menos 
+se usan al menos con el enfoque de uso de R para investigación clínica.
+
+\begin{table}[H]
+  \centering
+  \begin{tabularx}{\textwidth}{@{}lX@{}}
+    \toprule
+    \textbf{Tipo de dato} & \textbf{Característica} \\
+    \midrule
+    Vector & Guarda los datos de un mismo tipo. Se le aplican la mayoría de funciones a nivel operativo. \\
+    Factor & Para categorías y contruir datos categóricos \\
+    DataFrame & Conjunto de datos, la manera estándar de operar la 'data' \\
+    Table & Mayormente utilizada para frecuencias, dependiente de las categorías \\
+    Lists & Guardar datos de varios tipos distintos \\
+    Array & Vectores de tamaño especifico \\
+    Matrix & Un herramienta de manejo de datos a nivel tensorial \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+A su vez, los siguientes son comandos que nunca vienen mal aprender porque siempre están para apoyarse 
+y solucionar problemas frecuentes.
+
+\begin{table}[H]
+  \centering
+  \begin{tabularx}{\textwidth}{@{}lX@{}}
+    \toprule
+    \textbf{Comando} & \textbf{Funcionalidad} \\
+    \midrule
+    \texttt{SessionInfo()} & Brinda los detalles completo de lo que se está utilizando \\
+    \texttt{?función} & Muestra la documentación interna sobre \texttt{función} \\
+    \texttt{??función} & Muestra todas las funciones con nombres similares o dónde 
+                                aparezca menionada \texttt{función} \\
+    \texttt{typeof()} & Descripe el tipo de dato o variable \\
+    \texttt{as.type}() & Modifica el tipo de variable al indicado según \texttt{type} \\
+    \texttt{summary()} & Da un resumen de las características de una varibale\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+A su vez, los comandos más frecuentes en el manejo de dataframes que es la manera nativa de 
+R de entender las tablas
+
+\begin{table}[H]
+  \centering
+  \begin{tabularx}{\textwidth}{@{}lX@{}}
+    \toprule
+    \textbf{Comando} & \textbf{Funcionalidad} \\
+    \midrule
+    \texttt{rbind(df,otro\_df)} & A \texttt{df} le concatena \texttt{otro\_df} \\
+    \texttt{duplicated(df)} & Obtiene un vector booleano de qué renglones son duplicados \\
+    \texttt{order(df\$columna)} & Obtiene un vector con el orden de las filas según una columna \\
+    \texttt{subset(data, condición)} & Filtra de los datos que cumplean con la condición especificada \\
+    \texttt{tapply(v1,v2,función)} & Aplica la \texttt{función} al v1 por cada v2. Especialmente útil cuando v1, 
+                                            es un dato númerico y v2 una categoría \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Todas las funciones en relación a probabilidad tienen una sintáxis que las hace especialmente prácitcas. Se escribe primero una letra que 
+indica la funcionalidad y después el nombre de la distribución. Por ejemplo, \texttt{rnorm()} genera una cantidad de números aleatorios con una distribución 
+normal específicados en los argumentos de la función, mientras que \texttt{qgamma()} da el valor de un quantil específico de una cierta distribución gamma.
+Los prefijos son.
+
+\begin{table}[H]
+  \centering
+  \begin{tabularx}{\textwidth}{@{}lX@{}}
+    \toprule
+    \textbf{Prefijo} & \textbf{Efecto} \\
+    \midrule
+    r & Genera una cantidad específica de datos aleatorios de la distribución especificada \\
+    p & Obtiene el valor de la función de probabilidad acumulada en un punto dado de la distribución especificada \\
+    d & Obtiene el valor de la función de densidad de probabilidad en un punto dado de la distribución especificada \\
+    q & La inversa de la función de probabilidad acumulada. Indica el valor de la variable aleatoria con una cierta probabilidad acumulada \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Hacer tus propias funciones puede ser increíblemente útil, la estructura general para escribir una función es 
+
+\begin{lstlisting}[language=R, caption={Estructura general funciones}]
+nombre_función<-function(argumentos,...){
+            # -- cuerpo de la función --
+            resultado <-
+            return(resultado)
+        }
+\end{lstlisting}
 
 \section{Importación de Datos}
 Hay muchas opciones para importar datos en R para realizar su análisis estadístico. R nativamente cuenta 
-con la función $scan()$, pero es mayormente útil para formatos viejos, además de que la manipulación y ajuste 
-de los datos leídos con $scan()$ es muy incómoda. Una de las razones por las que es medio obsoleta es porque R asumía 
+con la función \texttt{scan()}, pero es mayormente útil para formatos viejos, además de que la manipulación y ajuste 
+de los datos leídos con \texttt{scan()} es muy incómoda. Una de las razones por las que es medio obsoleta es porque R asumía 
 que el usuario sabía Perl para ir manipulando los datos y preparalos para el análisis, además de que como se hicieron 
 paquetes para formatos nuevos, no hubo mucho razón de actualizar esos apartados. También es cierto que R a día de hoy luego se utiliza más para conectarse a bases de datos 
-y esas funcionalidades son bastante sólidas, no generan la clase de problemas de $scan()$. De hecho, la propia documentación de R 
-recomienda no usar estás funciones y en su lugar usar $read()$, pero es solo para ciertos formatos que no son tan comúnes y hay que contemplar
+y esas funcionalidades son bastante sólidas, no generan la clase de problemas de \texttt{scan()}. De hecho, la propia documentación de R 
+recomienda no usar estás funciones y en su lugar usar \texttt{read()}, pero es solo para ciertos formatos que no son tan comúnes y hay que contemplar
 varios detalles.\\
-$read.csv()$ y $read.csv2()$ son tal vez los más usados pero hay que tener mucho cuidado con saber en qué formato está guardado el 
+\texttt{read.csv()} y \texttt{read.csv2()} son tal vez los más usados pero hay que tener mucho cuidado con saber en qué formato está guardado el 
 archivo en cuanto a utf-8 o similares, ya que si no se específica, es probable que falle, especialmente si los archivos se hicieron en 
 una computadora con español como lengua por defecto.
 
-\begin{definicion}[read\_excel]
-  $readxl::read\_excel()$ es una forma muy sólida con la cual leer archivos excel. Requiere instalar $readxl$, pero tiene 
-  muchos ajustes que lo hacen óptimo para leer archivos $xlsx$, $xls$. \\
-  El principal parámetro es el $"path"$, pero también se pueden añadir 
+\begin{definicion}[\termino{\texttt{read\_excel}}]
+  \texttt{readxl::read\_excel()} es una forma muy sólida con la cual leer archivos excel. Requiere instalar \texttt{readxl}, pero tiene 
+  muchos ajustes que lo hacen óptimo para leer archivos \texttt{xlsx}, \texttt{xls}. \\
+  El principal parámetro es el \texttt{"path"}, pero también se pueden añadir 
   \begin{itemize}
-    \item $sheet="\text{nombre hoja}"$, $sheet=2$ se puede especificar la hoja del excel con índice o nombre.
-    \item $range="\text{A1:E20}"$ se pueden especificar el rango de celdas.
-    \item $na="\text{NA}"$ para manejar de alguna forma los datos nulos o llenarlos de alguna forma.
-    \item $skip=3$ para saltar una cantidad de filas específicas al leer si si tienen.
+    \item \texttt{sheet="nombre hoja"}, \texttt{sheet=2} se puede especificar la hoja del excel con índice o nombre.
+    \item \texttt{range="A1:E20"} se pueden especificar el rango de celdas.
+    \item \texttt{na="NA"} para manejar de alguna forma los datos nulos o llenarlos de alguna forma.
+    \item \texttt{skip=3} para saltar una cantidad de filas específicas al leer si si tienen.
   \end{itemize}
 \end{definicion}
 
 \section{Vectores}
 El tipo de dato más común y escencial en R.
 
-
 \section{Lista}
 
 \subsection{Apply}
 Hay una serie de funciones que sirven para aplicar una función a una lista, son formas mucho más sencillas de modificar los valores 
-de un factor de alguna forma concreta sin tener que trabajar directamente con ciclos $for$. En general es mejor que usar un $for$ porque 
+de un factor de alguna forma concreta sin tener que trabajar directamente con ciclos \texttt{for}. En general es mejor que usar un \texttt{for} porque 
 resume bastante código.
 
-\begin{definicion}[lapply]
-  $lapply(l,fun)$ aplica a la lista $l$ una función $fun$. A cada entrada de la lista le aplica la función de manera individual.
+\begin{definicion}[\termino{\texttt{lapply}}]
+  \texttt{lapply(l,fun)} aplica a la lista \texttt{l} una función \texttt{fun()}. A cada entrada de la lista le aplica la función de manera individual.
 \end{definicion}
-Si tuviermos una lista $l$ con las calificaciones por semestre de alguna carrera y usaramos $lapply(l,mean)$ retornaría 
-una lista con las medias por cada semestre. $lapply(l,quantile)$ retornaría el IQR de las calificaciones. \\
+Si tuviermos una lista \texttt{l} con las calificaciones por semestre de alguna carrera y usaramos \texttt{lapply(l,mean)} retornaría 
+una lista con las medias por cada semestre. \texttt{lapply(l,quantile)} retornaría el IQR de las calificaciones.
 
-\begin{definicion}[replicate]
-  Es más segura que y rápida que $vapply$
+\begin{definicion}[\termino{\texttt{replicate}}]
+  Es más segura que y rápida que \texttt{vapply}
 \end{definicion}
 
 \section{Datos aleatorios}
 R tiene un montón de formas de generar datos aleatorios para todo tipo de cosas y con muchas específicaciones.
  
-\begin{definicion}[sample]
-  $sample(x,size)$ sirve para seleccionar $size$ valores aleatorios de un vector $x$.
+\begin{definicion}[\termino{\texttt{sample}}]
+  \texttt{sample(x,size)} sirve para seleccionar \texttt{size} valores aleatorios de un vector \texttt{x}.
 \end{definicion}
 
 
+\chapter{Manejo de Datos}
+Este capítulo concretamente está enfocado al manejo de datasets rectangulares, lo que normalmente entendemos como tablas, 
+específicamente el uso de las librerías de \textbf{tidyverse} con este fin enfocándose en la investigación clínica. No se procuró 
+cubrir datos como imágenes, sonidos o texto, así como tablas relacionales porque no son la norma en este ámbiente y tampoco sobraba 
+precisamente el tiempo. En realidad, no todo lo que está aquí alcanzó a cubrirse, pero igual me sirve a mí. Se tomó como referencia 
+prinicipal 
+\begin{itemize}
+  \item R for Data Science; Wickham y Grolemund
+\end{itemize} 
+Inicialmente no se consideró mucho el uso de tidyverse porque personalmente pueden a llegar a ser incómodas las librerías en R,
+especialmente cuando el trabajo es sencillo y lo escencial ya está en R base. Para mí es más cómodo a veces trabajar con R base porque 
+ya tengo nociones de programación y puedes solucionar todo lo que intenta solucionar tidyverse sin emplear estás librerías, y me era más 
+rápido solucionar muchas cosas con lo que conocía que aprender sobre los distinos paquetes. 
+Aunque sin mucha idea de programación puede llegar a ser tedioso, más aún, hay cosas que pueden llegar ser frustrantes, especialmente 
+la personalización de gráficas que en R base puede volverse muy pesada para todos. Todos los paquetes de tidyverse en ciertos casos son 
+casi irrelevantes pero en otros son una ayuda significativa, así que por ello se decidió enseñarlos aunque uno a uno y con un forma 
+de trabajar un poco distinto. 
+\begin{observacion}
+A mí no me gusta la manera en que R precarga las librerías, a diferencia de Python o C++, el llamado a las librerías 
+no es explícito lo cual provoca problemas de que las funciones se sobreescriben y hay varias funciones de tidyverse con nombres 
+exactos a las de R base pero funcionalidades y argumentos completamente distintos. Por ello y porque precargar siempre las librerías copiando
+y pegando código provoca que no se aprenda realmente lo que hace ninguna, al menos en mi opinión, así que aquí los llamados a las 
+librerías siempre serán explícitos. 
+\end{observacion}
+
+\section{ggplot2}
+El objetivo de gráficar es de manera elegante, crear gráficos informativos 
+para entender los datos. Lo que destaca a \textbf{ggplot2} es está construido sobre la \textit{grámatica de gráficos} 
+que es un sistema lógico diseñado para elaborar cualquier gráfica según sus reglas. Se demostró que con 7 parámetros puedes construir 
+cualquier gráfico desde este sistema formal. Con esto se puede describir cualquier gráfico como una combinación, 
+de los datos, un geom, un conjunto de mapeos, un estadístico, ajustes de posición y ajustes de un esquema de facetas. 
+La sintáxis general de cómo es esto en ggplot2 es 
+
+\begin{lstlisting}[language = R, caption={Grámatica de Gráfico en ggplot2}]
+  ggplot(data = <DATA>) +
+    <GEOM_FUNCTION>(
+      mapping = aes(<MAPPINGS>),
+      stat = <STAT>,
+      position = <POSITION>
+    ) +
+    <COORINATE_FUNCTION> +
+    <FACET_FUNCTION>
+\end{lstlisting}
 
 \printindex
 
