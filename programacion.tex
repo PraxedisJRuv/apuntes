@@ -718,6 +718,11 @@ y pegando código provoca que no se aprenda realmente lo que hace ninguna, al me
 librerías siempre serán explícitos. 
 \end{observacion}
 
+El primer agrumento de prácticamente todas las funciones del tidyverse son los datos, el 
+dataset, el dataframe, el tibble con el que estamos trabajando, por eso va a ser excepcionalmente útil el uso del operador pipline 
+\texttt{|>}, el cual va a estarse utilizando en varios ejemplos para evitar anidar funciones. En su momento 
+se notará la diferencia de código entre algo que utiliza y que no utiliza el operador.
+
 \section{ggplot2}
 El objetivo de gráficar es de manera elegante, crear gráficos informativos 
 para entender los datos. Lo que destaca a \textbf{ggplot2} es está construido sobre la \textit{grámatica de gráficos} 
@@ -736,6 +741,165 @@ La sintáxis general de cómo es esto en ggplot2 es
     <COORINATE_FUNCTION> +
     <FACET_FUNCTION>
 \end{lstlisting}
+
+El primer argumento, \texttt{ggplot()} recibe como primer argumento los datos que van a utilizarse en el
+gráfico, en general \texttt{ggplot()} sirve para heredar ciertos argumentos al resto de funciones del gráfico,
+por eso tiende a designarse los datos ahí, para no tenerlos que escribir en cada subsecuente función. En la estructura 
+se nota la identación que todos heredan de ggplot. Las funciones geom añaden las formas visuales de la gráfica tomando el argumento 
+\texttt{mapping} que define cómo variables de los datos van a ser visualmente presentadas, como qué eje les corresponde, si a cierta variable categórica
+hay que distinguirla con algun color tamaño, etc, esto se define dentro de \texttt{aes}, fuera de ahí pero dentro de mapping son criterios que se aplican parejo 
+a toda la gráfica. Dependiendo de si se busca heredar las propiedades a todas las formas o geom, se pueden declarar el \texttt{mapping} en \texttt{ggplot()} o si es por figura,
+en el \texttt{geom\_func} específico. 
+
+\begin{lstlisting}[language= R, caption={Sintáxis específica}]
+  ggplot2::ggplot(data = datos) + 
+  ggplot2::geom_point(mapping = ggplot2::aes(x = varx, y = vary))
+\end{lstlisting}
+
+\begin{observacion}
+  \texttt{+} debe ir siempre al final de una línea, nunca al inicio, sino marcará error. 
+  \texttt{+} Funciona como un análogo arcaico del operador \texttt{|>}
+\end{observacion}
+
+\begin{definicion}[\textit{Aesthetic}]
+  Una estética es una propiedad visual de los objetos del gráfico. Incluye características como 
+  tamaño, forma, color, etc. Las propiedades dependen del tipo de gráfico y los datos.
+\end{definicion}
+
+Para mapear una estética a una variable, asociamos el nombre de la estética con el nombre de la 
+variable dentro de \texttt{aes()}. ggplot2 asigna automáticamente un nivel único de esa estética a cada 
+valor individual de la variable. Se le llama 'scaling' a este proceso. ggplot2 también construye 
+automáticamente una leyenda describiendo los niveles de la estética, hay que especificar en una función 
+\texttt{labels()} que no se quiere la leyenda en caso de que sea lo que se busca, o en el propio geom donde se especifique 
+la estética añadir \texttt{show.legend = FALSE}.
+
+\begin{lstlisting}[language= R]
+  ggplot2::ggplot(data = datos) + 
+  ggplot2::geom_point(mapping = ggplot2::aes(x = varx, y = vary, color = class))
+\end{lstlisting}
+
+Algunas estéticas son 
+\begin{itemize}
+  \item color
+  \item size
+  \item alpha (transparencia)
+  \item shape (limitado a 6, si se excede no se grafican)
+  \item linetype
+  \item fill
+\end{itemize}
+
+A veces distinguir las categorías por estéticas no es suficiente o lo que buscamos, a veces queremos separar por completo los datos 
+por categoría, contrastarlos de una manera más 'limpia'. Para ello es la sección de \texttt{<FACET FUNCTION>}, las funciones de esa sección
+lo que hacen es hacer pequeñas gráficas de subconjuntos de los datos dados las categorías. Si se busca hacer esta división de 'subgráficas' en base 
+a una sola variable, se utiliza \texttt{facet\_wrap()} cuyo primer argumento es un \texttt{~x}, donde \texttt{x} es la variable en base a la que se busca 
+clasificar, cuando se añade ~ a la variable se convierte en una estructura de datos llamada 'fórmula', cabe remarcar que \texttt{x} debe ser discreta.
+Además de esto, se puede especificar con \texttt{nrow} la cantidad de filas que se quisiera tener y con \texttt{ncol} la de columnas.
+
+\begin{lstlisting}[language=R]
+  ggplot2::ggplot(data = datos) + 
+  ggplot2::geom_point(mapping = ggplot2::aes(x = varx, y = vary)) +
+  ggplot2::facet_wrap(~ class, nrow = 4)
+\end{lstlisting}
+
+Si se quiere hacer esa clasificación en base a dos variables, entonces se debe añadir \texttt{facet\_grid()}, donde ahora el primer argumento es una fórmula 
+dada por \texttt{class\_filas ~ class\_column}. Como consejo, normalmente lo que tiene más niveles, se usa para definir las columnas, porque al menos nosotros que tenemos 
+sistema de escritura horizontal, nos es más fácil leer en horizontal mucha información.
+
+\begin{lstlisting}[language=R]
+  ggplot2::ggplot(data = datos) + 
+  ggplot2::geom_point(mapping = ggplot2::aes(x = varx, y = vary)) +
+  ggplot2::facet_grid(class_filas ~ class_column)
+\end{lstlisting}
+
+Los geom de manera más clara pueden definirse como objetos geométricos usados para representar los datos. Los gráficos de barras usan bar geoms, gráficos de 
+líneas usan line geoms, boxplots usan boxplot geoms, etc. Por eso se decía que la estética dependía del geom, porque se puede modificar la forma de un punto, pero 
+no la de una línea. Con estas distinciones merece ver cómo funcionan los mapeos entre funciones de un mismo plot, notése cómo los mapeos son locales si se añaden a un geom, pero 
+en \texttt{ggplot()} son globales.
+
+\begin{lstlisting}[language = R]
+  ggplot2::ggplot(data = datos, mapping = ggplot2::aes(x = varx, y = vary)) +
+    ggplot2::geom_point(mapping = ggplot2::aes(color = class)) +
+    ggplot2::geom_smooth()
+\end{lstlisting}
+
+ggplot2 es muy venebolente porque permite también gráficar en base a la transformación estadística más que el geom en si. Lo cual es una manera muy géntil de permitir gráficar 
+si no se tiene una memoria o intuición gráfica sólida. Esto e posible porque toda gráfica en realidad calcula valores para poder ser. Por ejemplo; los gráficos de barras, histogramas y polígonos 
+de frecuencia agrupan los datos y gráfican conteos. Algunos como las líneas ajustan los datos a un modelo para poder presentarles así. Boxplots hacen un resumen de la distribución. Al 
+algoritmo con el cuál se calculan los valores para gráficar se les llama 'stat'. Esto es lo que permite intercambiar stats por geoms, por ejemplo,
+\texttt{stat\_count()} sirve como remplazo de \texttt{geom\_bar()}. Cabe resaltar que los geoms se pueden utilizar sin tener un conocimiento extenso de las transformaciones estadísticas 
+formales detrás de cada gráfico para usar geoms. Pero, en un geom puede ajustarse el stat según a algo concreto que se busque, como pudiera ser las proporciones en un gráfico de barras en lugar de los conteos,
+la manera es 
+
+\begin{lstlisting}[language=R]
+  ggplot2::ggplot(data = datos)+
+    ggplot2::geom_bar(
+      mapping = ggplot2::aes(
+        x=classx, 
+        y = ggplot2::after_stat(prop), 
+        group = 1))
+\end{lstlisting}
+
+\begin{observacion}
+  El argumento \texttt{group = 1}, es importante, si se omite se calculan las proporciones relativas así mismo, por lo que todos serían 100\%.
+\end{observacion}
+
+Otro stat bastante útil es \texttt{stat\_summary()} que crea un resumen los valores en el eje ordenado para cada valor único del eje x, es similar 
+a un gáfico de precios y cotizaciones, al menos con la configuración siguiente porque puede ajustarse a las funciones que se busquen para una lectura o interpretación 
+más concreta. ggplot2 proporciona más de 20 stats.
+
+\begin{lstlisting}[language=R]
+ggplot2::ggplot(data = datos)+
+  ggplot2::stat_summary(
+    mapping = ggplot2::aes (x = classx, y = vary),
+    fun.ymin = min,
+    fun.ymax = max,
+    fun = median
+  )
+#El gráfico anterior genera el mismo que el siguiente geom 
+ggplot2::ggplot(data = datos,  mapping = ggplot2::aes (x = classx, y = vary)) + 
+  ggplot2::geom_pointrange(
+    fun.min = min,
+    fun.max = max,
+    fun = median,
+    stat="summary"
+    )
+\end{lstlisting}
+
+Hay varios problemas cuando se gráfican muchos datos o cuándo hay valores repetidos en gráficos como un scatter. Normalmente a esto se le llama 
+'overplotting', una de la manera más cómoda de resolver esto es con el argumento \texttt{position} en un mapeo. En el caso particular de los scatter,
+el valor 'jitter' puede ser de gran útilidad, ya que añade una cierta cantidad de aleatoriedad o ruido blanco a la posición del punto para que pueda 
+distinguirse. A su vez existen valores como 'dodge', 'fill', 'identity', stack', cada uno con propósito distintos según el gráfico. 
+
+\begin{lstlisting}[language=R]
+  ggplot2::ggplot(data = datos, mapping = ggplot2::aes(x = varx, y = vary)) + 
+  ggplot2::geom_point(position = "jitter")
+\end{lstlisting}
+
+La sección de de \texttt{<COORD FUNCTION>} es lo último que falta, lo que hace es alterar es el sistema de coordenadas del gráfico, por ejemplo,
+\texttt{coord\_flip()} cambia los ejes, \texttt{coord\_quickmap()} ajusta mapas o información espacial para que se vea 'mejor', 
+\texttt{corrd\_polar()} cambia las coordenadas a polar, lo que sirve para hacer gráficos coxcomb o de pastel.
+
+\begin{lstlisting}[language=R]
+  ggplot2::ggplot(data = datos) +
+   ggplot2::geom_bar(
+    mapping = ggplot2::aes(x = "", fill = classx),
+    width = 1,
+    show.legend = FALSE,
+    ) + 
+    ggplot2::theme(aspect.ratio = 1) + 
+    ggplot2::labs(x = NULL, y = NULL) +
+    ggplot2::coord_flip(theta = "y")
+\end{lstlisting}
+
+El anterior código construye un gráfico de pastel, \texttt{theta = "y"} sirve para hacer los ángulos del pastel, sin este argumento en lugar de un pastel
+tenemos un gráfico de ojo. \texttt{labs()} sirve para nombrar de forma particular los ejes (ningún nombre en este caso), pero también se le puede añadir argumentos para 
+escribir un título, caption o cualquier texto que lleve un gráfico. \texttt{theme()} sirve para ajustar el gráfico, en este caso se da un 
+aspect ratio, que hace el gráfico cuadrado porque de otra forma al hacer el cambio a coordenadas polares no tendría por qué salir algo circular. \texttt{width=1} es para ajustar el ancho según el conteo, que es una manera 
+en que se construye el pastel. Vale la pena cambiar los parámetros y ver qué pasa.
+
+\section{dplyr}
+
+\section{tibble}
 
 \printindex
 
